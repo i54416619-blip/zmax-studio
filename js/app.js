@@ -11,8 +11,7 @@ class ThemeManager {
 
   init() {
     const savedTheme = localStorage.getItem(this.storageKey);
-    const systemPrefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    const initialTheme = savedTheme || (systemPrefersLight ? 'light' : 'dark');
+    const initialTheme = savedTheme || 'light';
 
     this.setTheme(initialTheme, false);
     this.bindEvents();
