@@ -1,62 +1,63 @@
 /* ==========================================================================
-   Z MAX — Animations & Responsive Rules
+   Z MAX — Animations & Responsive Media Queries
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. CUSTOM CURSOR
+   1. CUSTOM CURSOR (DESKTOP ONLY)
    -------------------------------------------------------------------------- */
 .custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 8px;
   height: 8px;
   background-color: var(--lime);
   border-radius: 50%;
-  position: fixed;
-  top: 0;
-  left: 0;
   pointer-events: none;
-  z-index: 10000;
+  z-index: 99999;
   transform: translate(-50%, -50%);
-  transition: opacity 0.2s ease, transform 0.1s ease;
-  box-shadow: 0 0 10px var(--lime);
+  transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 0 15px var(--lime);
 }
 
 .custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 36px;
   height: 36px;
   border: 1.5px solid var(--lime);
   border-radius: 50%;
-  position: fixed;
-  top: 0;
-  left: 0;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 99998;
   transform: translate(-50%, -50%);
-  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, opacity 0.2s ease;
+  transition: transform 0.15s ease-out, width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  opacity: 0.75;
 }
 
-.custom-cursor-ring.hovered {
-  width: 64px;
-  height: 64px;
-  background-color: rgba(204, 255, 0, 0.15);
+.custom-cursor-ring.active {
+  width: 60px;
+  height: 60px;
+  background-color: var(--lime-subtle);
   border-color: var(--lime);
+  opacity: 1;
 }
 
 .custom-cursor-badge {
   position: fixed;
   top: 0;
   left: 0;
-  pointer-events: none;
-  z-index: 10001;
-  transform: translate(-50%, -50%) scale(0);
+  padding: 0.4rem 0.8rem;
   background: var(--lime);
   color: #000000;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
-  padding: 0.4rem 0.85rem;
+  letter-spacing: 0.08em;
   border-radius: var(--radius-pill);
-  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%) scale(0);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 5px 20px rgba(204, 255, 0, 0.5);
   white-space: nowrap;
@@ -66,7 +67,7 @@
   transform: translate(-50%, -50%) scale(1);
 }
 
-@media (hover: none) and (pointer: coarse) {
+@media (hover: none) and (pointer: coarse), (max-width: 992px) {
   .custom-cursor-dot,
   .custom-cursor-ring,
   .custom-cursor-badge {
@@ -79,8 +80,8 @@
    -------------------------------------------------------------------------- */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(30px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -90,11 +91,11 @@
 }
 
 [data-reveal="fade-left"] {
-  transform: translateX(-40px);
+  transform: translateX(-30px);
 }
 
 [data-reveal="fade-right"] {
-  transform: translateX(40px);
+  transform: translateX(30px);
 }
 
 [data-reveal="fade-left"].revealed,
@@ -110,6 +111,8 @@
 /* --------------------------------------------------------------------------
    3. RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
+
+/* Large Tablets & Small Desktops (<= 1200px) */
 @media (max-width: 1200px) {
   .services-editorial-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -119,7 +122,7 @@
   }
   .service-column:nth-child(1),
   .service-column:nth-child(2) {
-    border-bottom: 1px solid var(--border-dark-subtle);
+    border-bottom: 1px solid var(--border-subtle);
   }
   .process-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -129,8 +132,12 @@
   }
 }
 
+/* Medium Tablets & Mobile Landscape (<= 992px) */
 @media (max-width: 992px) {
   .nav-links {
+    display: none;
+  }
+  .btn-nav-talk {
     display: none;
   }
   .mobile-toggle {
@@ -149,6 +156,7 @@
   }
   .portfolio-grid {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
   .why-grid,
   .about-grid,
@@ -159,6 +167,7 @@
   }
   .trust-items-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
   }
   .trust-item:nth-child(2) {
     border-right: none;
@@ -167,8 +176,49 @@
     grid-column: 1 / -1;
     border-right: none;
   }
+  .hero-side-rail {
+    display: none;
+  }
 }
 
+/* Small Tablets & Standard Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .portfolio-filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    width: 100%;
+    padding-bottom: 0.75rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .portfolio-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .modal-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .modal-metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .calculator-grid {
+    gap: 2rem;
+  }
+  .calc-features-grid {
+    grid-template-columns: 1fr;
+  }
+  .comparison-wrap,
+  .comparison-scroll-wrapper {
+    margin-top: 3rem;
+  }
+  .testimonial-editorial-box {
+    padding: 1.75rem;
+  }
+}
+
+/* Standard Mobile Devices (<= 640px) */
 @media (max-width: 640px) {
   .services-editorial-grid,
   .process-grid,
@@ -179,21 +229,25 @@
   }
   .service-column {
     border-right: none;
-    border-bottom: 1px solid var(--border-dark-subtle);
+    border-bottom: 1px solid var(--border-subtle);
     min-height: auto;
+    padding: 2rem 1.25rem;
+  }
+  .service-column:last-child {
+    border-bottom: none;
   }
   .trust-items-grid {
     grid-template-columns: 1fr;
+    gap: 0;
   }
   .trust-item {
     border-right: none;
     border-bottom: 1px solid var(--border-subtle);
+    padding: 0.85rem 1rem;
+    justify-content: flex-start;
   }
   .trust-item:last-child {
     border-bottom: none;
-  }
-  .modal-metrics-grid {
-    grid-template-columns: 1fr;
   }
   .hero-actions {
     flex-direction: column;
@@ -201,6 +255,20 @@
   }
   .hero-actions .btn {
     width: 100%;
+  }
+  .floating-badge {
+    top: -15px;
+    right: -10px;
+    width: 95px;
+    height: 95px;
+  }
+  .badge-center-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .badge-center-icon svg {
+    width: 14px;
+    height: 14px;
   }
   .floating-whatsapp-widget {
     bottom: 1.25rem;
@@ -214,7 +282,31 @@
   .floating-whatsapp-widget .whatsapp-label {
     display: none;
   }
-  .hero-side-rail {
+  .stats-editorial-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .modal-close-btn {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Extra Small Phones (<= 380px) */
+@media (max-width: 380px) {
+  .stats-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .brand-logo {
+    font-size: 1.15rem;
+  }
+  .audio-toggle-btn span:not(.audio-bars) {
+    display: none;
+  }
+  .theme-toggle-btn span:not(.theme-icon-sun):not(.theme-icon-moon) {
     display: none;
   }
 }

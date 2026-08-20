@@ -1,6 +1,73 @@
 /**
- * Z MAX — Main Application Controller
+ * Z MAX — Main Application Controller & Theme Manager
  */
+
+class ThemeManager {
+  constructor() {
+    this.themeToggles = document.querySelectorAll('.theme-toggle-btn');
+    this.storageKey = 'zmax_theme_mode';
+    this.init();
+  }
+
+  init() {
+    const savedTheme = localStorage.getItem(this.storageKey);
+    const systemPrefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    const initialTheme = savedTheme || (systemPrefersLight ? 'light' : 'dark');
+
+    this.setTheme(initialTheme, false);
+    this.bindEvents();
+    this.listenSystemTheme();
+  }
+
+  setTheme(theme, save = true) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (save) {
+      localStorage.setItem(this.storageKey, theme);
+    }
+    this.updateToggleButtons(theme);
+  }
+
+  toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    this.setTheme(newTheme, true);
+    if (window.studioAudio) {
+      window.studioAudio.playClick();
+    }
+  }
+
+  updateToggleButtons(theme) {
+    this.themeToggles = document.querySelectorAll('.theme-toggle-btn');
+    this.themeToggles.forEach(btn => {
+      const isDark = theme === 'dark';
+      btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+      btn.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+      const label = btn.querySelector('.theme-toggle-label');
+      if (label) {
+        label.textContent = isDark ? 'LIGHT' : 'DARK';
+      }
+    });
+  }
+
+  bindEvents() {
+    this.themeToggles = document.querySelectorAll('.theme-toggle-btn');
+    this.themeToggles.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.toggleTheme();
+      });
+    });
+  }
+
+  listenSystemTheme() {
+    if (!window.matchMedia) return;
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem(this.storageKey)) {
+        this.setTheme(e.matches ? 'dark' : 'light', false);
+      }
+    });
+  }
+}
 
 class StudioApp {
   constructor() {
@@ -9,6 +76,7 @@ class StudioApp {
     this.mobileMenu = document.getElementById('mobileMenuOverlay');
     this.contactForm = document.getElementById('contactForm');
     this.heroMockup = document.getElementById('heroMockup');
+    this.themeManager = new ThemeManager();
     
     this.init();
   }
@@ -29,7 +97,7 @@ class StudioApp {
     if (!this.header) return;
 
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 40) {
+      if (window.scrollY > 30) {
         this.header.classList.add('scrolled');
       } else {
         this.header.classList.remove('scrolled');
@@ -41,7 +109,7 @@ class StudioApp {
   updateActiveNavLink() {
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
-    const scrollPos = window.scrollY + 200;
+    const scrollPos = window.scrollY + 220;
 
     sections.forEach(section => {
       const top = section.offsetTop;
@@ -64,7 +132,8 @@ class StudioApp {
   setupMobileMenu() {
     if (!this.mobileToggle || !this.mobileMenu) return;
 
-    this.mobileToggle.addEventListener('click', () => {
+    this.mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = this.mobileMenu.classList.contains('open');
       if (isOpen) {
         this.closeMobileMenu();
@@ -73,22 +142,40 @@ class StudioApp {
       }
     });
 
+    // Close when clicking any link
     const mobileLinks = this.mobileMenu.querySelectorAll('.mobile-nav-link, .mobile-cta-btn');
     mobileLinks.forEach(link => {
       link.addEventListener('click', () => {
         this.closeMobileMenu();
       });
     });
+
+    // Close when clicking directly on overlay background
+    this.mobileMenu.addEventListener('click', (e) => {
+      if (e.target === this.mobileMenu) {
+        this.closeMobileMenu();
+      }
+    });
+
+    // Close on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.mobileMenu.classList.contains('open')) {
+        this.closeMobileMenu();
+      }
+    });
   }
 
   openMobileMenu() {
     this.mobileToggle.classList.add('active');
+    this.mobileToggle.setAttribute('aria-expanded', 'true');
     this.mobileMenu.classList.add('open');
     document.body.style.overflow = 'hidden';
+    if (window.studioAudio) window.studioAudio.playClick();
   }
 
   closeMobileMenu() {
     this.mobileToggle.classList.remove('active');
+    this.mobileToggle.setAttribute('aria-expanded', 'false');
     this.mobileMenu.classList.remove('open');
     document.body.style.overflow = '';
   }
@@ -105,7 +192,7 @@ class StudioApp {
         }
       });
     }, {
-      rootMargin: '0px 0px -60px 0px',
+      rootMargin: '0px 0px -40px 0px',
       threshold: 0.1
     });
 
@@ -125,7 +212,7 @@ class StudioApp {
           this.animateCounters(statElements);
         }
       });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.25 });
 
     const statsSection = document.getElementById('why');
     if (statsSection) {
@@ -138,7 +225,7 @@ class StudioApp {
       const target = parseInt(el.dataset.statTarget, 10);
       const suffix = el.dataset.statSuffix || '';
       let current = 0;
-      const duration = 1800;
+      const duration = 1600;
       const stepTime = 25;
       const totalSteps = duration / stepTime;
       const increment = target / totalSteps;
@@ -161,14 +248,17 @@ class StudioApp {
     const container = document.querySelector('.hero-visual-wrapper');
     if (!container) return;
 
+    const isDesktop = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!isDesktop) return;
+
     window.addEventListener('mousemove', (e) => {
       const { innerWidth, innerHeight } = window;
       const x = (e.clientX / innerWidth - 0.5) * 2;
       const y = (e.clientY / innerHeight - 0.5) * 2;
 
       // Subtle 3D tilt calculation
-      const rotY = -8 + x * 12;
-      const rotX = 6 - y * 10;
+      const rotY = -8 + x * 10;
+      const rotX = 6 - y * 8;
 
       this.heroMockup.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg) rotateZ(-2deg)`;
     }, { passive: true });
@@ -238,7 +328,7 @@ class StudioApp {
         successNotice.style.cssText = `
           margin-top: 1.5rem;
           padding: 1.25rem;
-          background: rgba(204, 255, 0, 0.1);
+          background: var(--lime-subtle);
           border: 1px solid var(--lime);
           border-radius: var(--radius-xs);
           font-family: var(--font-mono);

@@ -214,7 +214,7 @@ class PortfolioManager {
         `).join('')}
       </div>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem;">
+      <div class="modal-detail-grid">
         <div>
           <h4 style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.75rem;">THE CHALLENGE</h4>
           <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9375rem;">${project.challenge}</p>
