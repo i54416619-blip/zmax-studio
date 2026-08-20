@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Z MAX — Animations & Responsive Rules
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CUSTOM CURSOR
+   -------------------------------------------------------------------------- */
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--lime);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 0 10px var(--lime);
+}
+
+.custom-cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--lime);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, opacity 0.2s ease;
+}
+
+.custom-cursor-ring.hovered {
+  width: 64px;
+  height: 64px;
+  background-color: rgba(204, 255, 0, 0.15);
+  border-color: var(--lime);
+}
+
+.custom-cursor-badge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10001;
+  transform: translate(-50%, -50%) scale(0);
+  background: var(--lime);
+  color: #000000;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 5px 20px rgba(204, 255, 0, 0.5);
+  white-space: nowrap;
+}
+
+.custom-cursor-badge.visible {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor-dot,
+  .custom-cursor-ring,
+  .custom-cursor-badge {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. SCROLL REVEAL ANIMATIONS
+   -------------------------------------------------------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal="fade-left"] {
+  transform: translateX(-40px);
+}
+
+[data-reveal="fade-right"] {
+  transform: translateX(40px);
+}
+
+[data-reveal="fade-left"].revealed,
+[data-reveal="fade-right"].revealed {
+  transform: translateX(0);
+}
+
+[data-reveal-delay="100"] { transition-delay: 0.1s; }
+[data-reveal-delay="200"] { transition-delay: 0.2s; }
+[data-reveal-delay="300"] { transition-delay: 0.3s; }
+[data-reveal-delay="400"] { transition-delay: 0.4s; }
+
+/* --------------------------------------------------------------------------
+   3. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .services-editorial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .service-column:nth-child(2) {
+    border-right: none;
+  }
+  .service-column:nth-child(1),
+  .service-column:nth-child(2) {
+    border-bottom: 1px solid var(--border-dark-subtle);
+  }
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-top-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+  }
+  .mobile-toggle {
+    display: flex;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  .hero-mockup-container {
+    max-width: 100%;
+    transform: none !important;
+  }
+  .hero-mockup-container:hover {
+    transform: scale(1.01) !important;
+  }
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+  .why-grid,
+  .about-grid,
+  .contact-grid,
+  .calculator-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .trust-items-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .trust-item:nth-child(2) {
+    border-right: none;
+  }
+  .trust-item:nth-child(5) {
+    grid-column: 1 / -1;
+    border-right: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-editorial-grid,
+  .process-grid,
+  .form-grid,
+  .calc-features-grid,
+  .footer-top-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-column {
+    border-right: none;
+    border-bottom: 1px solid var(--border-dark-subtle);
+    min-height: auto;
+  }
+  .trust-items-grid {
+    grid-template-columns: 1fr;
+  }
+  .trust-item {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .trust-item:last-child {
+    border-bottom: none;
+  }
+  .modal-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .floating-whatsapp-widget {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    padding: 0.85rem;
+    width: 52px;
+    height: 52px;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .floating-whatsapp-widget .whatsapp-label {
+    display: none;
+  }
+  .hero-side-rail {
+    display: none;
+  }
+}

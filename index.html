@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Z MAX — Websites That Make an Impact | Premium Web Design Studio</title>
+  <meta name="description" content="Z MAX is an award-winning digital studio creating high-end, high-converting modern websites for ambitious businesses. Minimal. Bold. Expensive. Confident.">
+  <meta name="keywords" content="Z MAX, web design studio, high-end web design, creative agency, modern websites, award winning website, custom development">
+  
+  <!-- OpenGraph / Social Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Z MAX — Websites That Make an Impact">
+  <meta property="og:description" content="We build modern websites that help businesses look credible, communicate their value, and convert more visitors into customers.">
+  <meta property="og:image" content="assets/images/hero_mockup.jpg">
+
+  <!-- Favicon Monogram -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080808'/><text x='50' y='68' font-family='sans-serif' font-weight='900' font-size='56' fill='%23ccff00' text-anchor='middle'>Z</text></svg>">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Film Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="custom-cursor-badge" id="cursorBadge" aria-hidden="true">VIEW CASE</div>
+
+  <!-- Top Announcement Bar -->
+  <aside class="announcement-bar" style="background: #000000; border-bottom: 1px solid var(--border-subtle); padding: 0.5rem 0; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; color: var(--text-secondary); text-align: center;">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between;">
+      <span style="display: inline-flex; align-items: center; gap: 0.5rem;">
+        <span class="lime-dot"></span> AVAILABLE FOR NEW Q1/Q2 PROJECTS
+      </span>
+      <span style="display: none; @media(min-width: 768px){display:inline}">
+        DIRECT LINE: <a href="tel:8008371139" style="color: var(--text-primary); font-weight: 700;">8008371139</a>
+      </span>
+      <span id="studioClock" style="color: var(--lime); font-weight: 700;">12:00:00 IST</span>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       1. NAVIGATION
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav-inner" aria-label="Main Navigation">
+        <!-- Brand Logo -->
+        <a href="#hero" class="brand-logo" id="navBrandLogo" aria-label="Z MAX Studio Home">
+          Z MAX <span class="brand-badge">STUDIO</span>
+        </a>
+
+        <!-- Center Nav Links -->
+        <ul class="nav-links">
+          <li><a href="#work" class="nav-link" id="navLinkWork">Work</a></li>
+          <li><a href="#services" class="nav-link" id="navLinkServices">Services</a></li>
+          <li><a href="#process" class="nav-link" id="navLinkProcess">Process</a></li>
+          <li><a href="#why" class="nav-link" id="navLinkWhy">Why Us</a></li>
+          <li><a href="#estimator" class="nav-link" id="navLinkEstimator">Estimator</a></li>
+          <li><a href="#about" class="nav-link" id="navLinkAbout">About</a></li>
+        </ul>
+
+        <!-- Right Nav Actions -->
+        <div class="nav-actions">
+          <!-- Subtle Sound Toggle -->
+          <button class="audio-toggle-btn" id="audioToggleBtn" title="Toggle audio experience" aria-label="Toggle Sound">
+            <span class="audio-bars">
+              <span class="audio-bar"></span>
+              <span class="audio-bar"></span>
+              <span class="audio-bar"></span>
+            </span>
+            <span id="audioToggleLabel">SOUND OFF</span>
+          </button>
+
+          <!-- Primary Magnetic Nav CTA -->
+          <a href="#contact" class="btn-nav-talk" id="navCtaTalk">
+            LET'S TALK <span>→</span>
+          </a>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation Menu">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <ul class="mobile-nav-links">
+      <li><a href="#work" class="mobile-nav-link"><span>01</span> Work <span>→</span></a></li>
+      <li><a href="#services" class="mobile-nav-link"><span>02</span> Services <span>→</span></a></li>
+      <li><a href="#process" class="mobile-nav-link"><span>03</span> Process <span>→</span></a></li>
+      <li><a href="#why" class="mobile-nav-link"><span>04</span> Why Z MAX <span>→</span></a></li>
+      <li><a href="#estimator" class="mobile-nav-link"><span>05</span> Estimator <span>→</span></a></li>
+      <li><a href="#about" class="mobile-nav-link"><span>06</span> About <span>→</span></a></li>
+      <li><a href="#contact" class="mobile-nav-link"><span>07</span> Contact <span>→</span></a></li>
+    </ul>
+
+    <div class="mobile-menu-footer">
+      <a href="#contact" class="btn btn-primary mobile-cta-btn" style="width: 100%;">START YOUR PROJECT ↗</a>
+      <a href="https://wa.me/918008371139" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width: 100%;">CHAT ON WHATSAPP</a>
+      <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between;">
+        <span>PHONE: 8008371139</span>
+        <span>© 2026 Z MAX</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainContent">
+
+    <!-- ==========================================================================
+         2. HERO SECTION
+         ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Left Editorial Content -->
+          <div class="hero-content">
+            <div class="hero-eyebrow" data-reveal>
+              <span class="lime-dot"></span>
+              <span>WE DESIGN & BUILD</span>
+            </div>
+
+            <h1 class="hero-headline" data-reveal data-reveal-delay="100">
+              WEBSITES THAT<br>
+              <span class="lime-text">MAKE AN IMPACT.</span>
+            </h1>
+
+            <p class="hero-supporting" data-reveal data-reveal-delay="200">
+              Strategic design. Clean code. Real results.
+            </p>
+
+            <p class="hero-secondary-text" data-reveal data-reveal-delay="300">
+              We build modern websites that help businesses look credible, communicate their value, and convert more visitors into customers.
+            </p>
+
+            <div class="hero-actions" data-reveal data-reveal-delay="400">
+              <a href="#contact" class="btn btn-primary" id="heroCtaPrimary">
+                START YOUR PROJECT ↗
+              </a>
+              <a href="#work" class="btn btn-secondary" id="heroCtaSecondary">
+                VIEW SELECTED WORK ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Showcase Mockup -->
+          <div class="hero-visual-wrapper" data-reveal="fade-right">
+            <div class="hero-mockup-container" id="heroMockup">
+              
+              <!-- Floating Circular Spinning Badge -->
+              <div class="floating-badge">
+                <svg class="rotating-circle-svg" viewBox="0 0 160 160">
+                  <path id="circlePath" d="M 80, 80 m -60, 0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0" fill="none"></path>
+                  <text fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">
+                    <textPath href="#circlePath" startOffset="0%">
+                      PIXEL PERFECT • RESULTS DRIVEN • Z MAX STUDIO •
+                    </textPath>
+                  </text>
+                </svg>
+                <div class="badge-center-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Browser Window Frame -->
+              <div class="hero-mockup-frame">
+                <div class="mockup-header-bar">
+                  <div class="mockup-dots">
+                    <div class="mockup-dot" style="background: #ff5f56;"></div>
+                    <div class="mockup-dot" style="background: #ffbd2e;"></div>
+                    <div class="mockup-dot" style="background: #27c93f;"></div>
+                  </div>
+                  <div class="mockup-url-pill">zmax.studio/selected-work</div>
+                  <div style="font-size: 0.65rem; color: var(--lime); font-family: var(--font-mono); font-weight: bold;">LIVE 4K</div>
+                </div>
+                <img src="assets/images/hero_mockup.jpg" alt="Z MAX Award Winning Website Mockup" class="hero-mockup-img" width="1200" height="675">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Hero Side Indicator -->
+      <div class="hero-side-rail" aria-hidden="true">
+        <a href="#work" class="scroll-indicator">
+          SCROLL DOWN 
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. TRUST / CAPABILITIES STRIP
+         ========================================================================== -->
+    <section class="trust-strip" id="trustStrip" aria-label="Studio Capabilities">
+      <div class="container-full">
+        <div class="trust-items-grid">
+          
+          <div class="trust-item" data-reveal>
+            <div class="trust-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <span class="trust-label">FAST DELIVERY</span>
+          </div>
+
+          <div class="trust-item" data-reveal data-reveal-delay="100">
+            <div class="trust-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                <path d="M2 12h20"></path>
+              </svg>
+            </div>
+            <span class="trust-label">MODERN DESIGN</span>
+          </div>
+
+          <div class="trust-item" data-reveal data-reveal-delay="200">
+            <div class="trust-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <span class="trust-label">MOBILE FIRST</span>
+          </div>
+
+          <div class="trust-item" data-reveal data-reveal-delay="300">
+            <div class="trust-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                <polyline points="16 7 22 7 22 13"></polyline>
+              </svg>
+            </div>
+            <span class="trust-label">SEO READY</span>
+          </div>
+
+          <div class="trust-item" data-reveal data-reveal-delay="400">
+            <div class="trust-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <span class="trust-label">ONGOING SUPPORT</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. SELECTED WORK
+         ========================================================================== -->
+    <section class="section section-dark" id="work">
+      <div class="container">
+        
+        <div class="portfolio-header-wrap">
+          <div>
+            <div class="section-eyebrow" data-reveal>
+              <span class="lime-dot"></span>
+              <span>SELECTED WORK</span>
+            </div>
+            <h2 class="section-title" data-reveal data-reveal-delay="100">
+              DIGITAL EXPERIENCES<br>
+              THAT PERFORM.
+            </h2>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="portfolio-filters" data-reveal data-reveal-delay="200" role="tablist">
+            <button class="filter-btn active" data-filter="all" role="tab">All Work</button>
+            <button class="filter-btn" data-filter="luxury-arch" role="tab">Luxury & Architecture</button>
+            <button class="filter-btn" data-filter="ecommerce" role="tab">E-Commerce</button>
+            <button class="filter-btn" data-filter="fitness-tech" role="tab">High-Growth Brand</button>
+            <button class="filter-btn" data-filter="hospitality" role="tab">Hospitality</button>
+          </div>
+        </div>
+
+        <!-- Portfolio Cards Grid -->
+        <div class="portfolio-grid" id="portfolioGrid">
+          <!-- Rendered via js/portfolio.js -->
+        </div>
+
+        <div class="portfolio-bottom-action" data-reveal>
+          <a href="#contact" class="btn btn-secondary">
+            VIEW ALL PROJECTS →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. SERVICES SECTION (OFF-WHITE EDITORIAL SECTION)
+         ========================================================================== -->
+    <section class="section section-light" id="services">
+      <div class="container">
+        
+        <div class="section-header">
+          <div class="section-eyebrow" data-reveal>
+            <span class="lime-dot" style="background: #000000; box-shadow: none;"></span>
+            <span>OUR CAPABILITIES</span>
+          </div>
+          <h2 class="section-title" data-reveal data-reveal-delay="100">
+            WEBSITES THAT<br>
+            SOLVE PROBLEMS<br>
+            & CREATE VALUE.
+          </h2>
+          <p class="section-description" data-reveal data-reveal-delay="200">
+            We don't build generic brochure sites. We engineer high-performance digital flagship experiences designed around your commercial goals.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- 4-Column Editorial Services Grid -->
+      <div class="container-full">
+        <div class="services-editorial-grid">
+          
+          <!-- Service 1 -->
+          <div class="service-column" data-reveal>
+            <div class="service-column-top">
+              <span class="service-number">01 // CORE</span>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <h3 class="service-title">BUSINESS WEBSITES</h3>
+              <p class="service-desc">
+                Professional websites that establish credibility and turn visitors into customers. Built for authority, trust, and longevity.
+              </p>
+              <ul class="service-deliverables-list">
+                <li class="service-deliverable-item">Bespoke Editorial Visuals</li>
+                <li class="service-deliverable-item">High-Speed Headless CMS</li>
+                <li class="service-deliverable-item">Technical SEO & Schema</li>
+              </ul>
+            </div>
+            <a href="#contact" class="service-learn-more">
+              LEARN MORE <span>→</span>
+            </a>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-column" data-reveal data-reveal-delay="100">
+            <div class="service-column-top">
+              <span class="service-number">02 // GROWTH</span>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <h3 class="service-title">LANDING PAGES</h3>
+              <p class="service-desc">
+                High-converting landing pages designed around clear messaging and strong calls to action. Optimized for paid traffic and campaigns.
+              </p>
+              <ul class="service-deliverables-list">
+                <li class="service-deliverable-item">Conversion Funnel Architecture</li>
+                <li class="service-deliverable-item">Copywriting & Hook Strategy</li>
+                <li class="service-deliverable-item">A/B Testing Readiness</li>
+              </ul>
+            </div>
+            <a href="#contact" class="service-learn-more">
+              LEARN MORE <span>→</span>
+            </a>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-column" data-reveal data-reveal-delay="200">
+            <div class="service-column-top">
+              <span class="service-number">03 // COMMERCE</span>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+              </div>
+              <h3 class="service-title">E-COMMERCE</h3>
+              <p class="service-desc">
+                Modern online stores built to showcase products and increase sales. Frictionless checkout flows with elevated luxury art direction.
+              </p>
+              <ul class="service-deliverables-list">
+                <li class="service-deliverable-item">Custom Cart & Slide Drawer UX</li>
+                <li class="service-deliverable-item">Product Customizer Modules</li>
+                <li class="service-deliverable-item">High AOV Upsell Flows</li>
+              </ul>
+            </div>
+            <a href="#contact" class="service-learn-more">
+              LEARN MORE <span>→</span>
+            </a>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-column" data-reveal data-reveal-delay="300">
+            <div class="service-column-top">
+              <span class="service-number">04 // EVOLUTION</span>
+              <div class="service-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                </svg>
+              </div>
+              <h3 class="service-title">WEBSITE REDESIGN</h3>
+              <p class="service-desc">
+                Transform outdated websites into modern, fast and conversion-focused experiences without losing existing domain authority.
+              </p>
+              <ul class="service-deliverables-list">
+                <li class="service-deliverable-item">UI/UX Audit & Refactoring</li>
+                <li class="service-deliverable-item">Performance Overhaul</li>
+                <li class="service-deliverable-item">SEO Migration Safety</li>
+              </ul>
+            </div>
+            <a href="#contact" class="service-learn-more">
+              LEARN MORE <span>→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. PROCESS SECTION
+         ========================================================================== -->
+    <section class="section section-dark" id="process">
+      <div class="container">
+        
+        <div class="section-header">
+          <div class="section-eyebrow" data-reveal>
+            <span class="lime-dot"></span>
+            <span>OUR METHODOLOGY</span>
+          </div>
+          <h2 class="section-title" data-reveal data-reveal-delay="100">
+            SIMPLE PROCESS.<br>
+            POWERFUL RESULTS.
+          </h2>
+          <p class="section-description" data-reveal data-reveal-delay="200">
+            A transparent four-stage development cycle engineered to eliminate guesswork, respect your time, and deliver world-class execution.
+          </p>
+        </div>
+
+        <div class="process-timeline-wrap">
+          <div class="process-grid">
+            
+            <div class="process-card" data-reveal>
+              <span class="process-step-num">01 // PHASE ONE</span>
+              <h3 class="process-step-title">DISCOVER</h3>
+              <p class="process-step-desc">
+                Understand the business, audience and goals. We conduct deep brand discovery, competitor analysis, and technical architecture scoping.
+              </p>
+              <span class="process-step-pill">TIMELINE: WEEK 1</span>
+            </div>
+
+            <div class="process-card" data-reveal data-reveal-delay="100">
+              <span class="process-step-num">02 // PHASE TWO</span>
+              <h3 class="process-step-title">STRATEGIZE</h3>
+              <p class="process-step-desc">
+                Define the structure, content and visual direction. We map out wireframes, conversion architecture, and interactive design prototypes.
+              </p>
+              <span class="process-step-pill">TIMELINE: WEEK 2</span>
+            </div>
+
+            <div class="process-card" data-reveal data-reveal-delay="200">
+              <span class="process-step-num">03 // PHASE THREE</span>
+              <h3 class="process-step-title">DESIGN & BUILD</h3>
+              <p class="process-step-desc">
+                Create and develop the website with clean, responsive code. Zero bloated themes—custom engineering with pixel-perfect attention to detail.
+              </p>
+              <span class="process-step-pill">TIMELINE: WEEK 3–4</span>
+            </div>
+
+            <div class="process-card" data-reveal data-reveal-delay="300">
+              <span class="process-step-num">04 // PHASE FOUR</span>
+              <h3 class="process-step-title">LAUNCH & GROW</h3>
+              <p class="process-step-desc">
+                Test, optimize, launch and continue improving. Comprehensive QA across 25+ devices, speed optimization, and ongoing support.
+              </p>
+              <span class="process-step-pill">TIMELINE: LAUNCH DAY & BEYOND</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. WHY Z MAX & STATS & TESTIMONIAL
+         ========================================================================== -->
+    <section class="section section-light" id="why">
+      <div class="container">
+        
+        <div class="why-grid">
+          
+          <!-- Left Column: Manifesto & Editorial Statistics -->
+          <div>
+            <div class="section-eyebrow" data-reveal>
+              <span class="lime-dot" style="background: #000000; box-shadow: none;"></span>
+              <span>THE Z MAX ADVANTAGE</span>
+            </div>
+
+            <h2 class="section-title" data-reveal data-reveal-delay="100">
+              NOT JUST DESIGNERS.<br>
+              YOUR DIGITAL<br>
+              GROWTH PARTNER.
+            </h2>
+
+            <div class="stats-editorial-grid" data-reveal data-reveal-delay="200">
+              <div class="stat-item">
+                <div class="stat-number" data-stat-target="50" data-stat-suffix="+">50+</div>
+                <div class="stat-label">Projects Delivered</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" data-stat-target="98" data-stat-suffix="%">98%</div>
+                <div class="stat-label">Client Satisfaction</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" data-stat-target="5" data-stat-suffix="+">5+</div>
+                <div class="stat-label">Years Experience</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" style="font-size: clamp(2.5rem, 4vw, 3.5rem);">24/7</div>
+                <div class="stat-label">Dedicated Support</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Founder Testimonial -->
+          <div data-reveal="fade-left">
+            <div class="testimonial-editorial-box">
+              <div class="quote-symbol">“</div>
+              <blockquote class="testimonial-quote">
+                They didn't just build us a website. They built a digital asset that actually represents our business.
+              </blockquote>
+
+              <div class="testimonial-author-wrap">
+                <img src="assets/images/founder.jpg" alt="Marcus Vance — Client / Founder" class="testimonial-avatar" width="60" height="60">
+                <div>
+                  <div class="testimonial-name">Marcus Vance</div>
+                  <div class="testimonial-role">Founder & CEO — Vaelora Group</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Studio Comparison Matrix -->
+        <div class="comparison-wrap" data-reveal>
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Capabilities</th>
+                <th class="highlight-col">Z MAX STUDIO</th>
+                <th>Traditional Slow Agencies</th>
+                <th>Freelancer Templates</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Design Standard</strong></td>
+                <td class="highlight-col">Bespoke Editorial & Award-Grade</td>
+                <td>Recycled Corporate Layouts</td>
+                <td>Cheap Pre-made Themes</td>
+              </tr>
+              <tr>
+                <td><strong>Code Architecture</strong></td>
+                <td class="highlight-col">Clean, Zero-Bloat Vanilla / Modern JS</td>
+                <td>Heavy Legacy CMS Themes</td>
+                <td>Unoptimized Page Builders</td>
+              </tr>
+              <tr>
+                <td><strong>Turnaround Speed</strong></td>
+                <td class="highlight-col">2 – 4 Weeks Average</td>
+                <td>3 – 6 Months Delays</td>
+                <td>Unpredictable Timelines</td>
+              </tr>
+              <tr>
+                <td><strong>Direct Founder Access</strong></td>
+                <td class="highlight-col">Yes — Senior Lead Pairing</td>
+                <td>Junior Account Managers</td>
+                <td>Variable Communication</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         8. INTERACTIVE PROJECT INVESTMENT ESTIMATOR
+         ========================================================================== -->
+    <section class="section section-dark-elevated" id="estimator">
+      <div class="container">
+        
+        <div class="section-header">
+          <div class="section-eyebrow" data-reveal>
+            <span class="lime-dot"></span>
+            <span>INSTANT PROJECT ESTIMATOR</span>
+          </div>
+          <h2 class="section-title" data-reveal data-reveal-delay="100">
+            CONFIGURE YOUR<br>
+            PROJECT SCOPE.
+          </h2>
+          <p class="section-description" data-reveal data-reveal-delay="200">
+            Select your project requirements to calculate estimated investment and turnaround time instantly.
+          </p>
+        </div>
+
+        <div class="calculator-wrap" data-reveal>
+          <div class="calculator-grid">
+            
+            <!-- Configurator Left -->
+            <div>
+              
+              <!-- 1. Project Type -->
+              <div class="calc-group">
+                <div class="calc-label">
+                  <span>1. Project Category</span>
+                </div>
+                <div class="calc-options-grid">
+                  <button type="button" class="calc-option-btn selected" data-calc-type="business">Business Website</button>
+                  <button type="button" class="calc-option-btn" data-calc-type="landing">Landing Page</button>
+                  <button type="button" class="calc-option-btn" data-calc-type="ecommerce">E-Commerce</button>
+                  <button type="button" class="calc-option-btn" data-calc-type="redesign">Full Redesign</button>
+                </div>
+              </div>
+
+              <!-- 2. Scale & Pages -->
+              <div class="calc-group">
+                <div class="calc-label">
+                  <span>2. Scope & Pages</span>
+                </div>
+                <div class="calc-options-grid">
+                  <button type="button" class="calc-option-btn" data-calc-scope="small">1 - 3 Pages</button>
+                  <button type="button" class="calc-option-btn selected" data-calc-scope="medium">4 - 8 Pages</button>
+                  <button type="button" class="calc-option-btn" data-calc-scope="large">9 - 15 Pages</button>
+                  <button type="button" class="calc-option-btn" data-calc-scope="enterprise">15+ Pages</button>
+                </div>
+              </div>
+
+              <!-- 3. Add-on Capabilities -->
+              <div class="calc-group">
+                <div class="calc-label">
+                  <span>3. Premium Features & Capabilities</span>
+                </div>
+                <div class="calc-features-grid">
+                  <div class="calc-checkbox-card checked" data-feature="animations">
+                    <div class="calc-check-box">✓</div>
+                    <span class="calc-check-label">3D & Micro-Animations</span>
+                  </div>
+                  <div class="calc-checkbox-card" data-feature="cms">
+                    <div class="calc-check-box">✓</div>
+                    <span class="calc-check-label">Headless CMS Setup</span>
+                  </div>
+                  <div class="calc-checkbox-card checked" data-feature="seo">
+                    <div class="calc-check-box">✓</div>
+                    <span class="calc-check-label">SEO & Speed Guarantee</span>
+                  </div>
+                  <div class="calc-checkbox-card" data-feature="copywriting">
+                    <div class="calc-check-box">✓</div>
+                    <span class="calc-check-label">Editorial Copywriting</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Timeline -->
+              <div class="calc-group" style="margin-bottom: 0;">
+                <div class="calc-label">
+                  <span>4. Delivery Priority</span>
+                </div>
+                <div class="calc-options-grid">
+                  <button type="button" class="calc-option-btn selected" data-calc-timeline="standard">Standard</button>
+                  <button type="button" class="calc-option-btn" data-calc-timeline="priority">Fast-Track</button>
+                  <button type="button" class="calc-option-btn" data-calc-timeline="sprint">Sprint (Rush)</button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Summary Card Right -->
+            <div class="calc-summary-card">
+              <div>
+                <span class="calc-price-label">ESTIMATED INVESTMENT</span>
+                <div class="calc-price-value" id="calcEstimatedPrice">$4,500 USD</div>
+                <div class="calc-timeline-value" id="calcEstimatedTimeline">Estimated Delivery: 3 - 4 Weeks</div>
+                
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary);">
+                  <strong style="color: var(--lime); display: block; margin-bottom: 0.25rem;">INCLUDED IN ESTIMATE:</strong>
+                  <span id="calcSummaryScope">Custom Business Website • 4-8 Pages • 2 Features</span>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem;">
+                <button type="button" class="btn btn-whatsapp" id="calcWhatsAppBtn" style="width: 100%;">
+                  SEND SCOPE TO WHATSAPP ↗
+                </button>
+                <button type="button" class="btn btn-secondary" id="calcPrefillBtn" style="width: 100%;">
+                  START WITH THIS SCOPE ↓
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         9. ABOUT SECTION
+         ========================================================================== -->
+    <section class="section section-dark" id="about">
+      <div class="container">
+        
+        <div class="about-grid">
+          
+          <!-- Manifesto Content -->
+          <div>
+            <div class="section-eyebrow" data-reveal>
+              <span class="lime-dot"></span>
+              <span>ABOUT Z MAX</span>
+            </div>
+
+            <h2 class="section-title" data-reveal data-reveal-delay="100" style="margin-bottom: 2rem;">
+              WE MAKE BUSINESSES<br>
+              LOOK BETTER ONLINE.
+            </h2>
+
+            <p class="about-manifesto-text" data-reveal data-reveal-delay="200">
+              <strong>Z MAX</strong> combines bold strategy, refined visual design, extreme performance, and modern development to build websites that are both <strong>visually breathtaking</strong> and <strong>commercially profitable</strong>.
+            </p>
+
+            <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem;" data-reveal data-reveal-delay="300">
+              We believe great web design is not mere decoration—it is the single most important trust signal for modern commerce. Every interaction, typeface, and millisecond of latency either builds client trust or degrades it. We obsess over the details so you never have to.
+            </p>
+
+            <!-- Tech Stack Pills -->
+            <div data-reveal data-reveal-delay="400">
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.75rem;">OUR WEAPONS OF CHOICE:</span>
+              <div class="stack-pills-wrap">
+                <span class="stack-pill">Next.js & React</span>
+                <span class="stack-pill">Vanilla ES6+</span>
+                <span class="stack-pill">WebGL / Canvas</span>
+                <span class="stack-pill">GSAP Motion</span>
+                <span class="stack-pill">Tailwind & CSS Architecture</span>
+                <span class="stack-pill">Figma Pro</span>
+                <span class="stack-pill">Vercel Edge</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Oversized Graphic Watermark -->
+          <div class="about-watermark-wrap" data-reveal="fade-left">
+            <div class="about-watermark">Z MAX</div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         10. CINEMATIC CONTACT / FINAL CTA SECTION
+         ========================================================================== -->
+    <section class="contact-section" id="contact">
+      <img src="assets/images/contact_portal.jpg" alt="Z MAX Architectural Atmosphere" class="contact-backdrop-img">
+      <div class="contact-glow-radial" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="contact-grid">
+          
+          <!-- Left Column CTA Copy -->
+          <div>
+            <div class="section-eyebrow" data-reveal>
+              <span class="lime-dot"></span>
+              <span>START A CONVERSATION</span>
+            </div>
+
+            <h2 class="section-title" data-reveal data-reveal-delay="100">
+              READY TO BUILD<br>
+              SOMETHING<br>
+              <span class="lime-text">EXTRAORDINARY?</span>
+            </h2>
+
+            <p class="section-description" data-reveal data-reveal-delay="200">
+              Let's create a website that makes your business impossible to ignore. Reach out directly or complete the project brief.
+            </p>
+
+            <!-- Direct Contact Shortcuts -->
+            <div class="contact-direct-actions" data-reveal data-reveal-delay="300">
+              
+              <a href="tel:8008371139" class="direct-contact-card">
+                <div class="direct-contact-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); display: block;">CALL US DIRECTLY</span>
+                  <strong style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--text-primary);">8008371139</strong>
+                </div>
+              </a>
+
+              <a href="https://wa.me/918008371139?text=Hi%20Z%20MAX,%20I%20would%20like%20to%20discuss%20a%20new%20website%20project." target="_blank" rel="noopener" class="direct-contact-card">
+                <div class="direct-contact-icon" style="background: rgba(37, 211, 102, 0.15); color: #25D366;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.33C9.36 7.33 9.08 7.39 8.84 7.65C8.6 7.91 7.92 8.55 7.92 9.85C7.92 11.15 8.87 12.4 9 12.57C9.13 12.75 10.84 15.54 13.54 16.6C15.78 17.48 16.24 17.3 16.72 17.26C17.2 17.22 18.28 16.62 18.5 15.98C18.73 15.34 18.73 14.79 18.66 14.68C18.59 14.57 18.42 14.5 18.16 14.37C17.9 14.25 16.63 13.62 16.4 13.53C16.17 13.45 16 13.41 15.84 13.67C15.68 13.93 15.2 14.5 15.06 14.68C14.92 14.85 14.77 14.87 14.51 14.75C14.25 14.62 13.42 14.35 12.43 13.47C11.66 12.78 11.14 11.93 10.99 11.68C10.84 11.42 10.97 11.28 11.1 11.16C11.22 11.04 11.37 10.85 11.5 10.69C11.63 10.53 11.68 10.42 11.76 10.25C11.84 10.08 11.8 9.94 11.74 9.81C11.68 9.68 11.2 8.5 11 8.03C10.8 7.57 10.61 7.63 10.45 7.62C10.3 7.62 10.13 7.62 9.96 7.62C9.79 7.62 9.53 7.33 9.53 7.33Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); display: block;">INSTANT CHAT</span>
+                  <strong style="font-family: var(--font-mono); font-size: 1.1rem; color: #25D366;">WHATSAPP ↗</strong>
+                </div>
+              </a>
+
+            </div>
+          </div>
+
+          <!-- Right Column Project Form -->
+          <div class="contact-form-card" data-reveal="fade-left">
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                
+                <div class="form-field">
+                  <label class="field-label" for="formName">Your Name *</label>
+                  <input type="text" id="formName" class="field-input" placeholder="e.g. Alex Mercer" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="formEmail">Email Address *</label>
+                  <input type="email" id="formEmail" class="field-input" placeholder="alex@company.com" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="formPhone">Phone Number</label>
+                  <input type="tel" id="formPhone" class="field-input" placeholder="+1 (555) 000-0000">
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="formBusiness">Company / Brand</label>
+                  <input type="text" id="formBusiness" class="field-input" placeholder="Your brand name">
+                </div>
+
+                <div class="form-field form-group-full">
+                  <label class="field-label" for="formProjectType">Project Type</label>
+                  <select id="formProjectType" class="field-select">
+                    <option value="business">Custom Business Website</option>
+                    <option value="landing">High-Converting Landing Page</option>
+                    <option value="ecommerce">D2C E-Commerce Store</option>
+                    <option value="redesign">Full Website Redesign</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-group-full">
+                  <label class="field-label" for="formDetails">Tell Us About Your Project *</label>
+                  <textarea id="formDetails" class="field-textarea" placeholder="Describe your goals, audience, timeline, or reference websites..." required></textarea>
+                </div>
+
+                <div class="form-group-full" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                  <button type="submit" class="btn btn-primary" style="flex: 1;">
+                    SUBMIT PROJECT BRIEF ↗
+                  </button>
+                  <a href="https://wa.me/918008371139?text=Hi%20Z%20MAX,%20I%20would%20like%20to%20discuss%20a%20new%20website%20project." target="_blank" rel="noopener" class="btn btn-whatsapp">
+                    WHATSAPP →
+                  </a>
+                </div>
+
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       11. PERSISTENT FLOATING WHATSAPP CTA
+       ========================================================================== -->
+  <a href="https://wa.me/918008371139?text=Hi%20Z%20MAX,%20I%20would%20like%20to%20start%20a%20new%20website%20project." 
+     class="floating-whatsapp-widget" 
+     id="floatingWhatsApp" 
+     target="_blank" 
+     rel="noopener" 
+     aria-label="Chat on WhatsApp">
+    <div class="whatsapp-pulse-ring" aria-hidden="true"></div>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.33C9.36 7.33 9.08 7.39 8.84 7.65C8.6 7.91 7.92 8.55 7.92 9.85C7.92 11.15 8.87 12.4 9 12.57C9.13 12.75 10.84 15.54 13.54 16.6C15.78 17.48 16.24 17.3 16.72 17.26C17.2 17.22 18.28 16.62 18.5 15.98C18.73 15.34 18.73 14.79 18.66 14.68C18.59 14.57 18.42 14.5 18.16 14.37C17.9 14.25 16.63 13.62 16.4 13.53C16.17 13.45 16 13.41 15.84 13.67C15.68 13.93 15.2 14.5 15.06 14.68C14.92 14.85 14.77 14.87 14.51 14.75C14.25 14.62 13.42 14.35 12.43 13.47C11.66 12.78 11.14 11.93 10.99 11.68C10.84 11.42 10.97 11.28 11.1 11.16C11.22 11.04 11.37 10.85 11.5 10.69C11.63 10.53 11.68 10.42 11.76 10.25C11.84 10.08 11.8 9.94 11.74 9.81C11.68 9.68 11.2 8.5 11 8.03C10.8 7.57 10.61 7.63 10.45 7.62C10.3 7.62 10.13 7.62 9.96 7.62C9.79 7.62 9.53 7.33 9.53 7.33Z"/>
+    </svg>
+    <span class="whatsapp-label">CHAT ON WHATSAPP</span>
+  </a>
+
+  <!-- ==========================================================================
+       CASE STUDY MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="caseStudyModal" role="dialog" aria-modal="true">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Case Study">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-content" id="modalContent">
+        <!-- Rendered via js/portfolio.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       12. FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      
+      <div class="footer-top-grid">
+        
+        <!-- Brand & Mission -->
+        <div>
+          <div class="footer-brand-title">Z MAX</div>
+          <p class="footer-brand-desc">
+            Digital experiences built for ambitious businesses. Minimal. Bold. Expensive. Confident.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div>
+          <div class="footer-col-title">NAVIGATION</div>
+          <ul class="footer-nav-list">
+            <li><a href="#work" class="footer-nav-link">Work</a></li>
+            <li><a href="#services" class="footer-nav-link">Services</a></li>
+            <li><a href="#process" class="footer-nav-link">Process</a></li>
+            <li><a href="#why" class="footer-nav-link">Why Us</a></li>
+            <li><a href="#estimator" class="footer-nav-link">Estimator</a></li>
+            <li><a href="#about" class="footer-nav-link">About</a></li>
+            <li><a href="#contact" class="footer-nav-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact -->
+        <div>
+          <div class="footer-col-title">DIRECT CONTACT</div>
+          <ul class="footer-nav-list">
+            <li><a href="tel:8008371139" class="footer-nav-link" style="color: var(--lime); font-weight: 700;">8008371139</a></li>
+            <li><a href="https://wa.me/918008371139" target="_blank" rel="noopener" class="footer-nav-link">WhatsApp Direct</a></li>
+            <li><a href="mailto:hello@zmax.studio" class="footer-nav-link">hello@zmax.studio</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Connections -->
+        <div>
+          <div class="footer-col-title">CONNECT</div>
+          <ul class="footer-nav-list">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener" class="footer-nav-link">Instagram ↗</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-nav-link">LinkedIn ↗</a></li>
+            <li><a href="https://twitter.com" target="_blank" rel="noopener" class="footer-nav-link">X / Twitter ↗</a></li>
+            <li><a href="https://awwwards.com" target="_blank" rel="noopener" class="footer-nav-link">Awwwards Profile ↗</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Giant Footer Watermark -->
+      <div class="footer-giant-watermark">Z MAX</div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom-bar">
+        <div>© 2026 Z MAX. All rights reserved. Websites That Make an Impact.</div>
+        <button type="button" class="back-to-top-btn" id="backToTop">
+          BACK TO TOP ↑
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Core JavaScript Modules -->
+  <script src="js/audio.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/portfolio.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
