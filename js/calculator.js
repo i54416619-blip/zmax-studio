@@ -13,10 +13,10 @@ class ProjectCalculator {
 
     this.pricingMatrix = {
       types: {
-        'landing': { base: 1800, label: 'High-Converting Landing Page' },
-        'business': { base: 3400, label: 'Custom Business Website' },
-        'ecommerce': { base: 5200, label: 'D2C E-Commerce Store' },
-        'redesign': { base: 2800, label: 'Full Website Redesign' }
+        'landing': { base: 1175, label: 'High-Converting Landing Page' },
+        'business': { base: 2200, label: 'Custom Business Website' },
+        'ecommerce': { base: 3400, label: 'D2C E-Commerce Store' },
+        'redesign': { base: 1850, label: 'Full Website Redesign' }
       },
       scopes: {
         'small': { mult: 0.85, label: '1 - 3 Pages / Sections', weeks: '2 - 3 Weeks' },
@@ -25,12 +25,12 @@ class ProjectCalculator {
         'enterprise': { mult: 2.1, label: '15+ Pages / Custom Portal', weeks: '6 - 8 Weeks' }
       },
       features: {
-        'animations': { price: 600, label: 'Bespoke 3D & Micro-Animations' },
-        'cms': { price: 800, label: 'Headless CMS Integration' },
-        'seo': { price: 500, label: 'Technical SEO & Speed Guarantee' },
-        'copywriting': { price: 750, label: 'High-Impact Editorial Copywriting' },
-        'multilingual': { price: 650, label: 'Multi-Language Support' },
-        'analytics': { price: 400, label: 'Advanced Conversion Funnel Analytics' }
+        'animations': { price: 400, label: 'Bespoke 3D & Micro-Animations' },
+        'cms': { price: 500, label: 'Headless CMS Integration' },
+        'seo': { price: 300, label: 'Technical SEO & Speed Guarantee' },
+        'copywriting': { price: 450, label: 'High-Impact Editorial Copywriting' },
+        'multilingual': { price: 400, label: 'Multi-Language Support' },
+        'analytics': { price: 250, label: 'Advanced Conversion Funnel Analytics' }
       },
       timelines: {
         'standard': { mult: 1.0, label: 'Standard Delivery' },
@@ -138,7 +138,7 @@ class ProjectCalculator {
     const summaryScope = document.getElementById('calcSummaryScope');
 
     if (priceDisplay) {
-      priceDisplay.textContent = `$${totalPrice.toLocaleString()} USD`;
+      priceDisplay.textContent = `₹${totalPrice.toLocaleString('en-IN')} INR`;
     }
     if (timelineDisplay) {
       timelineDisplay.textContent = `Estimated Delivery: ${scopeConfig.weeks}`;
