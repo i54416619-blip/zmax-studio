@@ -86,7 +86,8 @@ class ProjectCalculator {
     featureCards.forEach(card => {
       card.addEventListener('click', () => {
         const featureKey = card.dataset.feature;
-        card.classList.toggle('checked');
+        const isChecked = card.classList.toggle('checked');
+        card.setAttribute('aria-checked', String(isChecked));
 
         if (this.state.features.includes(featureKey)) {
           this.state.features = this.state.features.filter(f => f !== featureKey);

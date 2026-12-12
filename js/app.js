@@ -81,6 +81,7 @@ class StudioApp {
   }
 
   init() {
+    this.prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.setupStickyHeader();
     this.setupMobileMenu();
     this.setupScrollReveals();
@@ -88,6 +89,7 @@ class StudioApp {
     this.setupHeroParallax();
     this.setupStudioClock();
     this.setupContactForm();
+    this.setupFaqAccordion();
     this.setupSmoothScroll();
   }
 
@@ -223,6 +225,10 @@ class StudioApp {
     elements.forEach(el => {
       const target = parseInt(el.dataset.statTarget, 10);
       const suffix = el.dataset.statSuffix || '';
+      if (this.prefersReducedMotion) {
+        el.textContent = target + suffix;
+        return;
+      }
       let current = 0;
       const duration = 1600;
       const stepTime = 25;
@@ -242,7 +248,7 @@ class StudioApp {
 
   /* 5. 3D Tilt Parallax on Hero Mockup */
   setupHeroParallax() {
-    if (!this.heroMockup) return;
+    if (!this.heroMockup || this.prefersReducedMotion) return;
 
     const container = document.querySelector('.hero-visual-wrapper');
     if (!container) return;
@@ -302,8 +308,25 @@ class StudioApp {
       const business = document.getElementById('formBusiness')?.value.trim();
       const details = document.getElementById('formDetails')?.value.trim();
 
+      const existingAlert = this.contactForm.querySelector('.form-feedback-alert');
+      if (existingAlert) existingAlert.remove();
+
       if (!name || !email || !details) {
-        alert('Please fill in the required fields (Name, Email, and Project Details).');
+        const errorNotice = document.createElement('div');
+        errorNotice.className = 'form-feedback-alert';
+        errorNotice.setAttribute('role', 'alert');
+        errorNotice.style.cssText = `
+          margin-top: 1rem;
+          padding: 0.9rem 1.1rem;
+          background: rgba(255, 80, 80, 0.12);
+          border: 1px solid #ff5050;
+          border-radius: var(--radius-xs);
+          font-family: var(--font-mono);
+          font-size: 0.8125rem;
+          color: var(--text-primary);
+        `;
+        errorNotice.textContent = 'Please fill in your Name, Email Address, and Project Details.';
+        this.contactForm.appendChild(errorNotice);
         return;
       }
 
@@ -350,8 +373,29 @@ class StudioApp {
     });
   }
 
-  /* 8. Smooth Scrolling */
+  /* 8. FAQ Accordion */
+  setupFaqAccordion() {
+    const triggers = document.querySelectorAll('.faq-trigger');
+    if (!triggers.length) return;
+
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const panelId = trigger.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+        trigger.setAttribute('aria-expanded', String(!isExpanded));
+        if (item) item.setAttribute('data-open', String(!isExpanded));
+        if (panel) panel.hidden = isExpanded;
+        if (window.studioAudio) window.studioAudio.playClick();
+      });
+    });
+  }
+
+  /* 9. Smooth Scrolling */
   setupSmoothScroll() {
+    const scrollBehavior = this.prefersReducedMotion ? 'auto' : 'smooth';
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         const targetId = this.getAttribute('href');
@@ -361,7 +405,7 @@ class StudioApp {
         if (targetEl) {
           e.preventDefault();
           targetEl.scrollIntoView({
-            behavior: 'smooth',
+            behavior: scrollBehavior,
             block: 'start'
           });
         }
@@ -371,7 +415,7 @@ class StudioApp {
     const backToTop = document.getElementById('backToTop');
     if (backToTop) {
       backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior });
       });
     }
   }

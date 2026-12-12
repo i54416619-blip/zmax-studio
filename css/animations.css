@@ -114,6 +114,19 @@
 
 /* Large Tablets & Small Desktops (<= 1200px) */
 @media (max-width: 1200px) {
+  .nav-links {
+    gap: 1rem;
+  }
+  .nav-link {
+    font-size: 0.8125rem;
+  }
+  .btn-nav-talk {
+    padding: 0.55rem 0.95rem;
+    font-size: 0.75rem;
+  }
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .services-editorial-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -142,6 +155,14 @@
   }
   .mobile-toggle {
     display: flex;
+  }
+  .audio-toggle-btn span:not(.audio-bars),
+  .theme-toggle-btn span:not(.theme-icon-sun):not(.theme-icon-moon) {
+    display: none;
+  }
+  .theme-toggle-btn,
+  .audio-toggle-btn {
+    padding: 0.5rem;
   }
   .hero-grid {
     grid-template-columns: 1fr;
@@ -220,6 +241,13 @@
 
 /* Standard Mobile Devices (<= 640px) */
 @media (max-width: 640px) {
+  .nav-inner {
+    gap: 0.65rem;
+  }
+  .nav-actions {
+    gap: 0.5rem;
+  }
+  .pricing-grid,
   .services-editorial-grid,
   .process-grid,
   .form-grid,
@@ -258,9 +286,9 @@
   }
   .floating-badge {
     top: -15px;
-    right: -10px;
-    width: 95px;
-    height: 95px;
+    right: 4px;
+    width: 90px;
+    height: 90px;
   }
   .badge-center-icon {
     width: 28px;
@@ -289,8 +317,8 @@
   .modal-close-btn {
     top: 0.75rem;
     right: 0.75rem;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -301,12 +329,22 @@
     gap: 1.25rem;
   }
   .brand-logo {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
   }
-  .audio-toggle-btn span:not(.audio-bars) {
-    display: none;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  .theme-toggle-btn span:not(.theme-icon-sun):not(.theme-icon-moon) {
-    display: none;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

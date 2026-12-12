@@ -10,7 +10,7 @@ const portfolioProjects = [
     industry: 'Interior Design Studio & Spatial Architecture',
     category: 'luxury-arch',
     tag: 'SPATIAL & BRANDING',
-    image: 'assets/images/vaelora.jpg',
+    image: 'assets/images/vaelora.webp',
     metrics: [
       { label: 'Client Inquiries', value: '+240%' },
       { label: 'Avg Time on Site', value: '4m 12s' },
@@ -29,7 +29,7 @@ const portfolioProjects = [
     industry: 'Global Avant-Garde Architecture Firm',
     category: 'luxury-arch',
     tag: 'ARCHITECTURE & MONOSPACE',
-    image: 'assets/images/nexora.jpg',
+    image: 'assets/images/nexora.webp',
     metrics: [
       { label: 'Global Traffic', value: '+190%' },
       { label: 'Award Recognitions', value: '3x Nominee' },
@@ -48,7 +48,7 @@ const portfolioProjects = [
     industry: 'Botanical Skincare & D2C Luxury',
     category: 'ecommerce',
     tag: 'E-COMMERCE & BEAUTY',
-    image: 'assets/images/orenza.jpg',
+    image: 'assets/images/orenza.webp',
     metrics: [
       { label: 'Checkout Conversion', value: '+318%' },
       { label: 'Average Order Value', value: '+45%' },
@@ -67,7 +67,7 @@ const portfolioProjects = [
     industry: 'Athletic Training & High-Performance Fitness',
     category: 'fitness-tech',
     tag: 'FITNESS & DIGITAL APP',
-    image: 'assets/images/stronger.jpg',
+    image: 'assets/images/stronger.webp',
     metrics: [
       { label: 'App Signups', value: '14,000+' },
       { label: 'Landing Conversion', value: '14.8%' },
@@ -86,7 +86,7 @@ const portfolioProjects = [
     industry: 'Swiss Haute Horology & Timepieces',
     category: 'ecommerce',
     tag: 'HAUTE HOROLOGY',
-    image: 'assets/images/luxora.jpg',
+    image: 'assets/images/luxora.webp',
     metrics: [
       { label: 'Bespoke Inquiries', value: '$2.4M ARR' },
       { label: 'Session Duration', value: '5m 45s' },
@@ -105,7 +105,7 @@ const portfolioProjects = [
     industry: 'Modern Michelin-Star Gastronomy',
     category: 'hospitality',
     tag: 'FINE DINING & WINE',
-    image: 'assets/images/flavorhouse.jpg',
+    image: 'assets/images/flavorhouse.webp',
     metrics: [
       { label: 'Table Reservations', value: '100% Booked' },
       { label: 'Private Dining Sales', value: '+210%' },
@@ -144,10 +144,12 @@ class PortfolioManager {
       ? this.projects
       : this.projects.filter(p => p.category === this.activeFilter);
 
-    grid.innerHTML = filtered.map(p => `
+    grid.innerHTML = filtered.map(p => {
+      const mobileImg = p.image.replace('.webp', '-640w.webp');
+      return `
       <article class="project-card" data-project-id="${p.id}" data-reveal>
         <div class="project-image-wrap">
-          <img src="${p.image}" alt="${p.title} — ${p.industry}" class="project-img" loading="lazy">
+          <img src="${p.image}" srcset="${mobileImg} 640w, ${p.image} 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="${p.title} — ${p.industry} website design case study" class="project-img" width="1200" height="670" loading="lazy" decoding="async">
           <div class="project-card-overlay"></div>
           <span class="project-floating-tag">${p.tag}</span>
         </div>
@@ -156,23 +158,28 @@ class PortfolioManager {
             <span class="project-number">${p.number} — ${p.industry}</span>
             <h3 class="project-title">${p.title}</h3>
           </div>
-          <div class="project-arrow-btn" aria-label="View case study">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="project-arrow-btn" aria-label="View ${p.title} case study">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
-          </div>
+          </button>
         </div>
       </article>
-    `).join('');
+    `;
+    }).join('');
 
     // Reattach click events
     grid.querySelectorAll('.project-card').forEach(card => {
+      if (this.hasRenderedOnce) {
+        card.classList.add('revealed');
+      }
       card.addEventListener('click', () => {
         const id = card.dataset.projectId;
         this.openModal(id);
       });
     });
+    this.hasRenderedOnce = true;
 
     // Re-init cursor listeners if cursor exists
     if (window.studioCursor) {
@@ -203,7 +210,7 @@ class PortfolioManager {
       <h2 class="section-title" style="font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 0.75rem;">${project.title}</h2>
       <p style="font-family: var(--font-mono); color: var(--lime); font-size: 1.1rem; margin-bottom: 2rem;">${project.headline}</p>
 
-      <img src="${project.image}" alt="${project.title}" class="modal-hero-img">
+      <img src="${project.image}" srcset="${project.image.replace('.webp', '-640w.webp')} 640w, ${project.image} 1200w" sizes="(max-width: 768px) 95vw, 860px" alt="${project.title} — ${project.industry} website showcase" class="modal-hero-img" width="1200" height="670" decoding="async">
 
       <div class="modal-metrics-grid">
         ${project.metrics.map(m => `
@@ -216,17 +223,17 @@ class PortfolioManager {
 
       <div class="modal-detail-grid">
         <div>
-          <h4 style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.75rem;">THE CHALLENGE</h4>
+          <h3 style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.75rem;">THE CHALLENGE</h3>
           <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9375rem;">${project.challenge}</p>
         </div>
         <div>
-          <h4 style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.75rem;">THE Z MAX SOLUTION</h4>
+          <h3 style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.75rem;">THE Z MAX SOLUTION</h3>
           <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9375rem;">${project.solution}</p>
         </div>
       </div>
 
       <div style="margin-bottom: 2.5rem;">
-        <h4 style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 1rem;">KEY DELIVERABLES</h4>
+        <h3 style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 1rem;">KEY DELIVERABLES</h3>
         <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
           ${project.deliverables.map(d => `
             <span style="font-family: var(--font-mono); font-size: 0.75rem; padding: 0.35rem 0.85rem; background: var(--bg-tertiary); border: 1px solid var(--border-subtle); border-radius: var(--radius-xs); color: var(--text-primary);">${d}</span>
