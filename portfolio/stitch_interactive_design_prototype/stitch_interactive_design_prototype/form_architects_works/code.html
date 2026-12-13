@@ -1,0 +1,533 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works — FORM Architects</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#151616',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2A2A2A',
+        'light-on-primary-container': '#929191',
+        'light-secondary': '#5F5E5E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E2E1',
+        'light-on-secondary-container': '#656464',
+        'light-tertiary': '#161614',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#2B2A28',
+        'light-on-tertiary-container': '#94918E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F8',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FDF8F8',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FDF8F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E7',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#E0E3E3',
+        'light-on-surface-variant': '#444748',
+        'light-outline': '#747878',
+        'light-outline-variant': '#C4C7C7',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#C8C6C5',
+        'dark-primary': '#C8C6C5',
+        'dark-on-primary': '#303030',
+        'dark-primary-container': '#2A2A2A',
+        'dark-on-primary-container': '#929191',
+        'dark-secondary': '#C9C6C5',
+        'dark-on-secondary': '#313030',
+        'dark-secondary-container': '#474646',
+        'dark-on-secondary-container': '#B7B4B4',
+        'dark-tertiary': '#C9C6C3',
+        'dark-on-tertiary': '#31302E',
+        'dark-tertiary-container': '#2B2A28',
+        'dark-on-tertiary-container': '#94918E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#444748',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-outline': '#8E9192',
+        'dark-outline-variant': '#444748',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#5F5E5E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '0px',
+        'DEFAULT': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['48px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0.75px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@700;800&amp;family=Instrument+Sans:wght@400;500&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background: rgba(14, 14, 14, 0.82); }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../form-architects-portfolio/FormArchitectsPortfolio.html" class="font-headline text-title-lg text-dark-on-surface uppercase tracking-wider hover:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="title-lg">FORM ARCHITECTS</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-md font-label text-label-md text-dark-on-surface-variant uppercase">
+            <a href="../form-architects-works/FormArchitectsWorks.html" aria-current="page" class="text-dark-on-surface underline underline-offset-4">
+              <span data-design-text-token="label-md">WORKS</span>
+            </a>
+            <span aria-hidden="true" class="text-dark-outline-variant">|</span>
+            <a href="../form-architects-studio/FormArchitectsStudio.html" class="hover:text-dark-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">STUDIO</span>
+            </a>
+            <span aria-hidden="true" class="text-dark-outline-variant">|</span>
+            <a href="../form-architects-journal/FormArchitectsJournal.html" class="hover:text-dark-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">JOURNAL</span>
+            </a>
+            <span aria-hidden="true" class="text-dark-outline-variant">|</span>
+            <a href="../form-architects-contact/FormArchitectsContact.html" class="hover:text-dark-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">CONTACT</span>
+            </a>
+            <span aria-hidden="true" class="text-dark-outline-variant">|</span>
+          </div>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="../form-architects-portfolio/FormArchitectsPortfolio.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm bg-transparent text-dark-on-surface border border-dark-outline rounded-none font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high hover:border-dark-on-surface">
+            <span data-design-text-token="label-md">STUDIO PORTFOLIO</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <!-- Page Title & Controls Band -->
+      <section class="bg-dark-surface-container-low border-b border-dark-outline-variant">
+        <div class="max-w-[1440px] mx-auto px-gutter-lg py-section flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface-variant uppercase tabular-nums">
+                <span data-design-text-token="label-md">ARCHIVE · 2016–2024</span>
+              </span>
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface uppercase">
+                <span data-design-text-token="display-lg">BUILT WORKS &amp; MONOLITHS</span>
+              </h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div role="tablist" aria-label="Filter works by typology" class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab px-gutter-md py-gutter-xs bg-dark-primary text-dark-on-primary border border-dark-primary font-label text-label-md uppercase">
+                  <span data-design-text-token="label-md">ALL (7)</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="civic" class="filter-tab px-gutter-md py-gutter-xs bg-transparent text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md uppercase hover:text-dark-on-surface">
+                  <span data-design-text-token="label-md">CIVIC</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="residential" class="filter-tab px-gutter-md py-gutter-xs bg-transparent text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md uppercase hover:text-dark-on-surface">
+                  <span data-design-text-token="label-md">RESIDENTIAL</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="towers" class="filter-tab px-gutter-md py-gutter-xs bg-transparent text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md uppercase hover:text-dark-on-surface">
+                  <span data-design-text-token="label-md">TOWERS</span>
+                </button>
+              </div>
+
+              <div class="flex items-center border border-dark-outline-variant">
+                <button type="button" id="btn-grid-view" class="px-gutter-md py-gutter-xs bg-dark-surface-container-high text-dark-on-surface font-label text-label-md uppercase">
+                  <span data-design-text-token="label-md">GRID</span>
+                </button>
+                <button type="button" id="btn-index-view" class="px-gutter-md py-gutter-xs bg-transparent text-dark-on-surface-variant font-label text-label-md uppercase hover:text-dark-on-surface">
+                  <span data-design-text-token="label-md">INDEX</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid View -->
+      <section id="works-grid-section" class="max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Featured: THE CUBE -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-project-id="the-cube" data-category="civic" class="project-card group h-full flex flex-col bg-dark-surface-container-low border border-dark-outline-variant rounded-none overflow-hidden cursor-pointer hover:bg-dark-surface-container hover:border-dark-outline transition-colors duration-state-change">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnOZJtqBmirTryulcpfR_6qwwEooo1f0kkBvph0P-7gbSgzn8NRkR-3MrUno4g0oBf-FxXL7b1H-HsCCjwhld5txMcr5i8HGYNkyQ0KN0r4tyPsWa-azjaDYP9q4TSMfvp7CgvI6X_MHyche2VKclBwnryZjPhgIrVOjFSPSvOROIKnjdEqiYbNQMsBKz25M8sCuqApmCx3N-b4LYbH-xA1dXfiCkG3O2vhF4PxYMDDQ953jcu" alt="THE CUBE" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-dark-on-surface uppercase"><span data-design-text-token="title-lg">THE CUBE</span></h2>
+                <p class="font-label text-label-md text-dark-on-surface-variant tabular-nums text-balance"><span data-design-text-token="label-md">Dramatic raw concrete · Zurich · 2024</span></p>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty"><span data-design-text-token="body-md">24-meter monolithic cast-in-place concrete pavilion carved with intersecting triangular voids.</span></p>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-project-id="monolith-complex" data-category="civic" class="project-card group h-full flex flex-col bg-dark-surface-container-low border border-dark-outline-variant rounded-none overflow-hidden cursor-pointer hover:bg-dark-surface-container hover:border-dark-outline transition-colors duration-state-change">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlQkmTWiGnV9IdIL5Uy2G9szi4tm8FuGRLdno7WZMCi-2f3ynA68R7qoOvcK3E4Fc9DWOW4qIwp7YnDt3VLZ1xOBqm4DjFX4C9f27DzxgTip7R1nn8dOiVzI7MIAubRVqcg3njVP_du0GGyKI_vENr5QitX6PZOERkEpo5RDmC4y2BjHYxmo9RTAChpUBi69TwaLvoZA_0GLMkWB6O-1jRCIT2HtQ9Xujckbquv1bZkyi1AiX6vn8yGngU0w2fH2x5" alt="THE MONOLITH COMPLEX" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-dark-on-surface uppercase"><span data-design-text-token="title-lg">THE MONOLITH COMPLEX</span></h2>
+                <p class="font-label text-label-md text-dark-on-surface-variant tabular-nums text-balance"><span data-design-text-token="label-md">Raw concrete, angular geometry · London · 2023</span></p>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty"><span data-design-text-token="body-md">Monumental cast-in-place civic complex defined by cantilevered planes and deep lightwells.</span></p>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-project-id="terra-housing" data-category="residential" class="project-card group h-full flex flex-col bg-dark-surface-container-low border border-dark-outline-variant rounded-none overflow-hidden cursor-pointer hover:bg-dark-surface-container hover:border-dark-outline transition-colors duration-state-change">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzcDgM2kbaHYpNBYWo-6MG5VhOR7q0Mt6aX2HFAQka6wODPswMg5JajyR0RhyJhcwM9GdihkJP7gIQYLoKCtrUxmDRjLCDxDzeTfmhWV-gx3pamHYyvgWNBWq2wkjy92MbukazcWAYgb49mQh55H19le3qtBScm42easWIgvU_f_74HMLlv5WnmlcuAv2zzeHVOWbzW37E_YFXC8MHMwAGvT7CZN9phOthQsj03QlDZ-YFS4KkzQfGn-uYmxeq" alt="TERRA HOUSING" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-dark-on-surface uppercase"><span data-design-text-token="title-lg">TERRA HOUSING</span></h2>
+                <p class="font-label text-label-md text-dark-on-surface-variant tabular-nums text-balance"><span data-design-text-token="label-md">Exposed aggregate concrete · Zurich · 2022</span></p>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty"><span data-design-text-token="body-md">Multi-story urban housing block carved with deep recessed loggias and concrete piers.</span></p>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-project-id="concrete-spire" data-category="towers" class="project-card group h-full flex flex-col bg-dark-surface-container-low border border-dark-outline-variant rounded-none overflow-hidden cursor-pointer hover:bg-dark-surface-container hover:border-dark-outline transition-colors duration-state-change">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYgX5BGRxhjIY6lIsU7xYEysSvlOXy-nfaevu4Vg8yNAShIjNy9ICxdX5izljrvTQhdYavyoSb0ps47iV9XP8tLZBDPJTZXduedTzdDjeZQW_7QRyUusALqtXH-PJ53wo4MZo9-ZgNtqVznoOazxWXPW06-oQ7v53FBesvs--ylzJoXWDqSyxX9tdQUEJxho_hIOW_kLx1ZPTAhQQPjf8JtCrCb3BkIH7yGFJ8cZvSAqcq_pulVPtRiWhs4Fy4Eg" alt="CONCRETE SPIRE" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-dark-on-surface uppercase"><span data-design-text-token="title-lg">CONCRETE SPIRE</span></h2>
+                <p class="font-label text-label-md text-dark-on-surface-variant tabular-nums text-balance"><span data-design-text-token="label-md">Tower structure · NYC · 2024</span></p>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty"><span data-design-text-token="body-md">Vertical monolithic tower pierced by narrow shadow slots and a slip-formed core.</span></p>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-project-id="basalt-pavilion" data-category="civic" class="project-card group h-full flex flex-col bg-dark-surface-container-low border border-dark-outline-variant rounded-none overflow-hidden cursor-pointer hover:bg-dark-surface-container hover:border-dark-outline transition-colors duration-state-change">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjLcPzLX_ibRWzeph6GjpVaj-m5h8084E5fNp_qF6RqaC_86MwUyQMjw5yBClgCscbPtvz39MezRKhPHG-YYKjJ93OxDBvgFr1xfs-tGOoD6S_49dOuvzetRSf-i7rk62DXxS5IVxrduxQEIt6g0ihGeSPZ3CLzK_ygv4GrqPUzTm1YL9dSdYL-EjuriktnpKHUdXh0h1jwNEz4gWSkJiAcV7-9c4HhK5IaWaF1wjIzCmZ8g5BGca0j7_mXZsfQvE" alt="BASALT PAVILION" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-dark-on-surface uppercase"><span data-design-text-token="title-lg">BASALT PAVILION</span></h2>
+                <p class="font-label text-label-md text-dark-on-surface-variant tabular-nums text-balance"><span data-design-text-token="label-md">Cantilevered gallery · Kyoto · 2023</span></p>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty"><span data-design-text-token="body-md">Post-tensioned exhibition hall suspended above a still basalt reflecting basin.</span></p>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-project-id="void-atrium" data-category="civic" class="project-card group h-full flex flex-col bg-dark-surface-container-low border border-dark-outline-variant rounded-none overflow-hidden cursor-pointer hover:bg-dark-surface-container hover:border-dark-outline transition-colors duration-state-change">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjzXUhdXzsh8ZAYfz6D6enY52ZMXCvnA0C5cynfaiRc5EfiPZZF5GoaUD2AP9RlGqa7P8H9TuIHr-N_s2RTF5Se_tDJ80V3Bq_FqiIj7gK5e6lsP1KWrMV9M3l5i5L8tnpQcFH0fHMfjLBKjiWU_1EXOF_Llu2iWt5oZ1ufT9JrtF3q6hO_7AeK4AlojS70gvGamoFDcT2aZinLL4B5TD7o35Q-zX9jnCl8Y2k2WeeJHNX_SJ_GEUY6NRi-Q" alt="VOID ATRIUM" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-dark-on-surface uppercase"><span data-design-text-token="title-lg">VOID ATRIUM</span></h2>
+                <p class="font-label text-label-md text-dark-on-surface-variant tabular-nums text-balance"><span data-design-text-token="label-md">Board-formed concrete · Berlin · 2021</span></p>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty"><span data-design-text-token="body-md">Thirty-meter subterranean archive hall illuminated by a single razor-sharp clerestory cut.</span></p>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-project-id="cantilever-house" data-category="residential" class="project-card group h-full flex flex-col bg-dark-surface-container-low border border-dark-outline-variant rounded-none overflow-hidden cursor-pointer hover:bg-dark-surface-container hover:border-dark-outline transition-colors duration-state-change">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAytzN-bNYovvVPgCpfhvLxr7VFugpztbaWZv_Z5WhUv9pKlmVuo0bWUBRhnlrp7wFsAlWW2TN5f9U8qHJLlEv1BIIXkcIzO0RVP-lVmOj1Sfr4GAsXdoqAf-oUBH00ALNdaG2QFdQI_YLK8nvq9APNdNtbj89Dl-D5aLwigd49sPK_zCPAxZ89W_a_OYiPVApW910nBaHHv7_EYjTDueL6cMYrjHqBH0qame-Ua0w-i3B3erN3ihTjFvsct71qfTKx" alt="CANTILEVER HOUSE" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-dark-on-surface uppercase"><span data-design-text-token="title-lg">CANTILEVER HOUSE</span></h2>
+                <p class="font-label text-label-md text-dark-on-surface-variant tabular-nums text-balance"><span data-design-text-token="label-md">Cliffside residence · Bergen · 2024</span></p>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty"><span data-design-text-token="body-md">Anchored into coastal granite with a fourteen-meter concrete living volume facing the sea.</span></p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Index Table View -->
+      <section id="works-index-section" hidden class="max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-xl">
+        <div class="border border-dark-outline-variant bg-dark-surface-container-low overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant uppercase">
+                <th class="py-gutter-md px-gutter-lg">YEAR</th>
+                <th class="py-gutter-md px-gutter-lg">PROJECT</th>
+                <th class="py-gutter-md px-gutter-lg">LOCATION</th>
+                <th class="py-gutter-md px-gutter-lg">TYPOLOGY</th>
+                <th class="py-gutter-md px-gutter-lg">AREA</th>
+                <th class="py-gutter-md px-gutter-lg">ACTION</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline-variant font-label text-label-md tabular-nums">
+              <tr class="hover:bg-dark-surface-container transition-colors">
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">2024</td>
+                <td class="py-gutter-md px-gutter-lg font-headline text-title-md text-dark-on-surface uppercase">THE CUBE</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">ZURICH</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">CIVIC</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">1,420 SQM</td>
+                <td class="py-gutter-md px-gutter-lg"><button type="button" data-project-id="the-cube" class="underline underline-offset-4 text-dark-on-surface hover:text-dark-primary uppercase">INSPECT</button></td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container transition-colors">
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">2024</td>
+                <td class="py-gutter-md px-gutter-lg font-headline text-title-md text-dark-on-surface uppercase">CONCRETE SPIRE</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">NEW YORK</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">TOWERS</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">22,100 SQM</td>
+                <td class="py-gutter-md px-gutter-lg"><button type="button" data-project-id="concrete-spire" class="underline underline-offset-4 text-dark-on-surface hover:text-dark-primary uppercase">INSPECT</button></td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container transition-colors">
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">2024</td>
+                <td class="py-gutter-md px-gutter-lg font-headline text-title-md text-dark-on-surface uppercase">CANTILEVER HOUSE</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">BERGEN</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">RESIDENTIAL</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">480 SQM</td>
+                <td class="py-gutter-md px-gutter-lg"><button type="button" data-project-id="cantilever-house" class="underline underline-offset-4 text-dark-on-surface hover:text-dark-primary uppercase">INSPECT</button></td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container transition-colors">
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">2023</td>
+                <td class="py-gutter-md px-gutter-lg font-headline text-title-md text-dark-on-surface uppercase">THE MONOLITH COMPLEX</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">LONDON</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">CIVIC</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">14,800 SQM</td>
+                <td class="py-gutter-md px-gutter-lg"><button type="button" data-project-id="monolith-complex" class="underline underline-offset-4 text-dark-on-surface hover:text-dark-primary uppercase">INSPECT</button></td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container transition-colors">
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">2023</td>
+                <td class="py-gutter-md px-gutter-lg font-headline text-title-md text-dark-on-surface uppercase">BASALT PAVILION</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">KYOTO</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">CIVIC</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">3,150 SQM</td>
+                <td class="py-gutter-md px-gutter-lg"><button type="button" data-project-id="basalt-pavilion" class="underline underline-offset-4 text-dark-on-surface hover:text-dark-primary uppercase">INSPECT</button></td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container transition-colors">
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">2022</td>
+                <td class="py-gutter-md px-gutter-lg font-headline text-title-md text-dark-on-surface uppercase">TERRA HOUSING</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">ZURICH</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">RESIDENTIAL</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">8,640 SQM</td>
+                <td class="py-gutter-md px-gutter-lg"><button type="button" data-project-id="terra-housing" class="underline underline-offset-4 text-dark-on-surface hover:text-dark-primary uppercase">INSPECT</button></td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container transition-colors">
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">2021</td>
+                <td class="py-gutter-md px-gutter-lg font-headline text-title-md text-dark-on-surface uppercase">VOID ATRIUM</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">BERLIN</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">CIVIC</td>
+                <td class="py-gutter-md px-gutter-lg text-dark-on-surface-variant">6,400 SQM</td>
+                <td class="py-gutter-md px-gutter-lg"><button type="button" data-project-id="void-atrium" class="underline underline-offset-4 text-dark-on-surface hover:text-dark-primary uppercase">INSPECT</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-dark-surface-container-low border-t border-dark-outline-variant mt-auto">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../form-architects-portfolio/FormArchitectsPortfolio.html" class="inline-flex items-center gap-gutter-sm text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="16" height="16" stroke="currentColor" stroke-width="2"></rect>
+            <polygon points="8,18 18,6 18,18" fill="currentColor"></polygon>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg uppercase tracking-wider">FORM</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-md text-dark-on-surface-variant uppercase tabular-nums">
+          <a href="../form-architects-contact/FormArchitectsContact.html" class="uppercase hover:text-dark-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">CONTACT</span>
+          </a>
+          <a href="../form-architects-journal/FormArchitectsJournal.html" class="uppercase underline underline-offset-4 hover:text-dark-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">NEWSLETTER</span>
+          </a>
+          <span>
+            <span data-design-text-token="label-md">© 2024 FORM ARCHITECTS</span>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Project Dossier Modal -->
+  <dialog id="project-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="bg-dark-surface-container-low text-dark-on-surface border border-dark-outline rounded-none p-0 max-w-3xl w-full m-auto">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-dark-outline-variant">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="modal-project-title" class="font-headline text-headline-md text-dark-on-surface uppercase">PROJECT</h2>
+        <p id="modal-project-meta" class="font-label text-label-md text-dark-on-surface-variant uppercase tabular-nums">META</p>
+      </div>
+      <button type="button" id="close-project-modal" aria-label="Close project dossier" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant rounded-none hover:bg-dark-surface-bright">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <div>
+      <div class="aspect-[16/9] w-full bg-dark-surface-container-lowest border-b border-dark-outline-variant overflow-hidden">
+        <img id="modal-project-img" src alt class="w-full h-full object-cover">
+      </div>
+      <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md text-dark-on-surface uppercase">ARCHITECTURAL BRIEF</h3>
+          <p id="modal-project-desc" class="font-body text-body-md text-dark-on-surface-variant text-pretty"></p>
+        </div>
+        <dl class="flex flex-col gap-gutter-sm border-t md:border-t-0 md:border-l border-dark-outline-variant pt-gutter-md md:pt-0 md:pl-gutter-lg font-label text-label-md tabular-nums">
+          <div><dt class="text-dark-on-surface-variant uppercase">GROSS AREA</dt><dd id="modal-project-area" class="text-dark-on-surface">—</dd></div>
+          <div><dt class="text-dark-on-surface-variant uppercase">STRUCTURAL SYSTEM</dt><dd id="modal-project-structure" class="text-dark-on-surface">—</dd></div>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="aed3ac549d2537fb===../../images/hero_the_cube.jpg|||c148bb740a454941===../../images/project_monolith_complex.jpg|||45e5a44e0eeefcd1===../../images/project_terra_housing.jpg|||f2c29460b8a61593===../../images/project_concrete_spire.jpg|||d638baedb43debb6===../../images/project_basalt_pavilion.jpg|||84c2f9fdf6268196===../../images/project_void_atrium.jpg|||324d27a013ab5273===../../images/project_cantilever_house.jpg">
+    (function () {
+      var PROJECTS = {
+        'the-cube': { title: 'THE CUBE', meta: 'RAW CONCRETE · ZURICH · 2024', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBnOZJtqBmirTryulcpfR_6qwwEooo1f0kkBvph0P-7gbSgzn8NRkR-3MrUno4g0oBf-FxXL7b1H-HsCCjwhld5txMcr5i8HGYNkyQ0KN0r4tyPsWa-azjaDYP9q4TSMfvp7CgvI6X_MHyche2VKclBwnryZjPhgIrVOjFSPSvOROIKnjdEqiYbNQMsBKz25M8sCuqApmCx3N-b4LYbH-xA1dXfiCkG3O2vhF4PxYMDDQ953jcu', desc: 'A 24-meter monolithic cast-in-place concrete cube carved with two intersecting triangular voids.', area: '1,420 SQM', structure: 'POST-TENSIONED CONCRETE' },
+        'monolith-complex': { title: 'THE MONOLITH COMPLEX', meta: 'RAW CONCRETE · LONDON · 2023', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBlQkmTWiGnV9IdIL5Uy2G9szi4tm8FuGRLdno7WZMCi-2f3ynA68R7qoOvcK3E4Fc9DWOW4qIwp7YnDt3VLZ1xOBqm4DjFX4C9f27DzxgTip7R1nn8dOiVzI7MIAubRVqcg3njVP_du0GGyKI_vENr5QitX6PZOERkEpo5RDmC4y2BjHYxmo9RTAChpUBi69TwaLvoZA_0GLMkWB6O-1jRCIT2HtQ9Xujckbquv1bZkyi1AiX6vn8yGngU0w2fH2x5', desc: 'Monumental cast-in-place civic complex defined by cantilevered planes, deep lightwells, and raw board-formed concrete.', area: '14,800 SQM', structure: 'BOARD-FORMED CONCRETE' },
+        'terra-housing': { title: 'TERRA HOUSING', meta: 'EXPOSED AGGREGATE · ZURICH · 2022', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBzcDgM2kbaHYpNBYWo-6MG5VhOR7q0Mt6aX2HFAQka6wODPswMg5JajyR0RhyJhcwM9GdihkJP7gIQYLoKCtrUxmDRjLCDxDzeTfmhWV-gx3pamHYyvgWNBWq2wkjy92MbukazcWAYgb49mQh55H19le3qtBScm42easWIgvU_f_74HMLlv5WnmlcuAv2zzeHVOWbzW37E_YFXC8MHMwAGvT7CZN9phOthQsj03QlDZ-YFS4KkzQfGn-uYmxeq', desc: 'Multi-story urban housing block carved with deep recessed loggias and rhythmic load-bearing concrete piers.', area: '8,640 SQM', structure: 'PRECAST AGGREGATE CONCRETE' },
+        'concrete-spire': { title: 'CONCRETE SPIRE', meta: 'TOWER STRUCTURE · NYC · 2024', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDYgX5BGRxhjIY6lIsU7xYEysSvlOXy-nfaevu4Vg8yNAShIjNy9ICxdX5izljrvTQhdYavyoSb0ps47iV9XP8tLZBDPJTZXduedTzdDjeZQW_7QRyUusALqtXH-PJ53wo4MZo9-ZgNtqVznoOazxWXPW06-oQ7v53FBesvs--ylzJoXWDqSyxX9tdQUEJxho_hIOW_kLx1ZPTAhQQPjf8JtCrCb3BkIH7yGFJ8cZvSAqcq_pulVPtRiWhs4Fy4Eg', desc: 'Vertical monolithic tower pierced by narrow shadow slots and a slip-formed structural core.', area: '22,100 SQM', structure: 'SLIP-FORMED CORE & FINS' },
+        'basalt-pavilion': { title: 'BASALT PAVILION', meta: 'DARK AGGREGATE · KYOTO · 2023', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCjLcPzLX_ibRWzeph6GjpVaj-m5h8084E5fNp_qF6RqaC_86MwUyQMjw5yBClgCscbPtvz39MezRKhPHG-YYKjJ93OxDBvgFr1xfs-tGOoD6S_49dOuvzetRSf-i7rk62DXxS5IVxrduxQEIt6g0ihGeSPZ3CLzK_ygv4GrqPUzTm1YL9dSdYL-EjuriktnpKHUdXh0h1jwNEz4gWSkJiAcV7-9c4HhK5IaWaF1wjIzCmZ8g5BGca0j7_mXZsfQvE', desc: 'Post-tensioned exhibition hall suspended above a still basalt reflecting basin.', area: '3,150 SQM', structure: 'CANTILEVERED BASALT CONCRETE' },
+        'void-atrium': { title: 'VOID ATRIUM', meta: 'BOARD-FORMED CONCRETE · BERLIN · 2021', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBjzXUhdXzsh8ZAYfz6D6enY52ZMXCvnA0C5cynfaiRc5EfiPZZF5GoaUD2AP9RlGqa7P8H9TuIHr-N_s2RTF5Se_tDJ80V3Bq_FqiIj7gK5e6lsP1KWrMV9M3l5i5L8tnpQcFH0fHMfjLBKjiWU_1EXOF_Llu2iWt5oZ1ufT9JrtF3q6hO_7AeK4AlojS70gvGamoFDcT2aZinLL4B5TD7o35Q-zX9jnCl8Y2k2WeeJHNX_SJ_GEUY6NRi-Q', desc: 'Thirty-meter subterranean archive hall illuminated by a single razor-sharp clerestory cut.', area: '6,400 SQM', structure: 'MONOLITHIC RETAINING WALLS' },
+        'cantilever-house': { title: 'CANTILEVER HOUSE', meta: 'CLIFFSIDE RESIDENCE · BERGEN · 2024', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAytzN-bNYovvVPgCpfhvLxr7VFugpztbaWZv_Z5WhUv9pKlmVuo0bWUBRhnlrp7wFsAlWW2TN5f9U8qHJLlEv1BIIXkcIzO0RVP-lVmOj1Sfr4GAsXdoqAf-oUBH00ALNdaG2QFdQI_YLK8nvq9APNdNtbj89Dl-D5aLwigd49sPK_zCPAxZ89W_a_OYiPVApW910nBaHHv7_EYjTDueL6cMYrjHqBH0qame-Ua0w-i3B3erN3ihTjFvsct71qfTKx', desc: 'Anchored into coastal granite with a fourteen-meter concrete living volume facing the North Sea.', area: '480 SQM', structure: 'ROCK-ANCHORED CANTILEVER' }
+      };
+
+      var modal = document.getElementById('project-modal');
+      document.querySelectorAll('[data-project-id]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var p = PROJECTS[el.getAttribute('data-project-id')];
+          if (!p) return;
+          document.getElementById('modal-project-title').textContent = p.title;
+          document.getElementById('modal-project-meta').textContent = p.meta;
+          document.getElementById('modal-project-img').src = p.img;
+          document.getElementById('modal-project-desc').textContent = p.desc;
+          document.getElementById('modal-project-area').textContent = p.area;
+          document.getElementById('modal-project-structure').textContent = p.structure;
+          modal.showModal();
+        });
+      });
+      document.getElementById('close-project-modal').addEventListener('click', function () { modal.close(); });
+
+      var btnGrid = document.getElementById('btn-grid-view');
+      var btnIndex = document.getElementById('btn-index-view');
+      var secGrid = document.getElementById('works-grid-section');
+      var secIndex = document.getElementById('works-index-section');
+
+      btnGrid.addEventListener('click', function () {
+        secGrid.removeAttribute('hidden');
+        secIndex.setAttribute('hidden', '');
+        btnGrid.className = 'px-gutter-md py-gutter-xs bg-dark-surface-container-high text-dark-on-surface font-label text-label-md uppercase';
+        btnIndex.className = 'px-gutter-md py-gutter-xs bg-transparent text-dark-on-surface-variant font-label text-label-md uppercase hover:text-dark-on-surface';
+      });
+      btnIndex.addEventListener('click', function () {
+        secIndex.removeAttribute('hidden');
+        secGrid.setAttribute('hidden', '');
+        btnIndex.className = 'px-gutter-md py-gutter-xs bg-dark-surface-container-high text-dark-on-surface font-label text-label-md uppercase';
+        btnGrid.className = 'px-gutter-md py-gutter-xs bg-transparent text-dark-on-surface-variant font-label text-label-md uppercase hover:text-dark-on-surface';
+      });
+
+      var tabs = document.querySelectorAll('.filter-tab');
+      var cards = document.querySelectorAll('.project-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'filter-tab px-gutter-md py-gutter-xs bg-dark-primary text-dark-on-primary border border-dark-primary font-label text-label-md uppercase'
+              : 'filter-tab px-gutter-md py-gutter-xs bg-transparent text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md uppercase hover:text-dark-on-surface';
+          });
+          cards.forEach(function (card) {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

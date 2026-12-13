@@ -11,6 +11,7 @@ const portfolioProjects = [
     category: 'luxury-arch',
     tag: 'SPATIAL & BRANDING',
     image: 'assets/images/vaelora.webp',
+    liveUrl: '/demos/velora/',
     metrics: [
       { label: 'Client Inquiries', value: '+240%' },
       { label: 'Avg Time on Site', value: '4m 12s' },
@@ -30,6 +31,7 @@ const portfolioProjects = [
     category: 'luxury-arch',
     tag: 'ARCHITECTURE & MONOSPACE',
     image: 'assets/images/nexora.webp',
+    liveUrl: '/demos/form-architects/',
     metrics: [
       { label: 'Global Traffic', value: '+190%' },
       { label: 'Award Recognitions', value: '3x Nominee' },
@@ -68,6 +70,7 @@ const portfolioProjects = [
     category: 'fitness-tech',
     tag: 'FITNESS & DIGITAL APP',
     image: 'assets/images/stronger.webp',
+    liveUrl: '/demos/aether-athletics/',
     metrics: [
       { label: 'App Signups', value: '14,000+' },
       { label: 'Landing Conversion', value: '14.8%' },
@@ -106,6 +109,7 @@ const portfolioProjects = [
     category: 'hospitality',
     tag: 'FINE DINING & WINE',
     image: 'assets/images/flavorhouse.webp',
+    liveUrl: '/demos/the-flavour-house/',
     metrics: [
       { label: 'Table Reservations', value: '100% Booked' },
       { label: 'Private Dining Sales', value: '+210%' },
@@ -246,8 +250,9 @@ class PortfolioManager {
           <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); display: block;">READY FOR SIMILAR RESULTS?</span>
           <span style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--text-primary);">Let's craft your digital asset.</span>
         </div>
-        <div style="display: flex; gap: 1rem;">
-          <a href="#contact" class="btn btn-primary" onclick="window.portfolioManager.closeModal()">START YOUR PROJECT ↗</a>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" rel="noopener" class="btn btn-primary">VIEW LIVE PROJECT ↗</a>` : ''}
+          <a href="#contact" class="btn ${project.liveUrl ? 'btn-secondary' : 'btn-primary'}" onclick="window.portfolioManager.closeModal()">START YOUR PROJECT ↗</a>
           <a href="https://wa.me/918008371139?text=Hi%20Z%20MAX,%20I%20am%20interested%20in%20a%20project%20like%20${encodeURIComponent(project.title)}" target="_blank" rel="noopener" class="btn btn-whatsapp">WHATSAPP ↗</a>
         </div>
       </div>

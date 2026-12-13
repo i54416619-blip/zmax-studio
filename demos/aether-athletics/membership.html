@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership — Aether Athletics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="26fb162aa895f895===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C8FF1A',
+        'on-primary': '#151F00',
+        'primary-container': '#BFF500',
+        'on-primary-container': '#151F00',
+        'secondary': '#B3D262',
+        'on-secondary': '#151F00',
+        'secondary-container': '#556E00',
+        'on-secondary-container': '#D0F17D',
+        'tertiary': '#D7E3F5',
+        'on-tertiary': '#111C29',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#111508',
+        'on-background': '#FFFFFF',
+        'surface': '#111508',
+        'surface-dim': '#0C0F05',
+        'surface-bright': '#373B2C',
+        'surface-container-lowest': '#0C0F05',
+        'surface-container-low': '#191D10',
+        'surface-container': '#1D2114',
+        'surface-container-high': '#282B1E',
+        'surface-container-highest': '#333628',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#C4C9AD',
+        'outline': '#8D9479',
+        'outline-variant': '#434933',
+        'inverse-surface': '#E1E4CF',
+        'inverse-on-surface': '#191D10',
+        'inverse-primary': '#4E6700',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,400..800;1,700..800&amp;family=Commissioner:wght@400..700&amp;family=Red+Hat+Mono:wght@400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between bg-surface">
+
+    <!-- Global Navigation Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="flex flex-col leading-none group">
+          <span class="font-headline text-title-lg italic uppercase tracking-tight text-on-surface group-hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="title-lg">Aether</span>
+          <span class="font-headline text-label-md italic uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-md">Athletics</span>
+        </a>
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <a href="programs.html" class="font-label text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Programs</a>
+          <a href="membership.html" aria-current="page" class="font-label text-label-md uppercase text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Membership</a>
+          <a href="apparel.html" class="font-label text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Apparel</a>
+          <a href="about.html" class="font-label text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">About</a>
+          <a href="login.html" class="font-label text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-xl py-section flex flex-col gap-section">
+      <!-- Page Header & Billing Toggle -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-outline-variant pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 class="font-headline text-display-md-mobile md:text-display-md italic uppercase text-on-surface text-balance" data-design-text-token="display-md">Achieve Elite Status</h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Choose your access tier. Every plan includes baseline movement screening and digital workout logging.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center bg-surface-container border border-outline-variant rounded p-gutter-xs gap-gutter-xs" role="group" aria-label="Billing cycle">
+          <button type="button" id="bill-monthly" class="bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-md uppercase transition-colors duration-state-change ease-state-change">Monthly</button>
+          <button type="button" id="bill-annual" class="bg-transparent text-on-surface-variant hover:text-on-surface px-gutter-md py-gutter-sm rounded font-label text-label-md uppercase transition-colors duration-state-change ease-state-change">Annual (Save 20%)</button>
+        </div>
+      </section>
+
+      <!-- 3 Tier Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Starter -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-sm italic uppercase text-on-surface" data-design-text-token="headline-sm">Starter</h2>
+              <p class="font-mono text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$0 <span class="text-body-sm text-on-surface-variant">/ mo</span></p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Community open-gym access and foundational assessments.</p>
+            </header>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">check</span><span>Off-peak open gym access</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">check</span><span>Starter mobility warm-up library</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">check</span><span>Initial movement screening</span></li>
+            </ul>
+          </div>
+          <footer>
+            <a href="login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change px-gutter-lg py-gutter-md rounded font-label uppercase">
+              <span data-design-text-token="label-lg">Select Starter</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Performance -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-primary rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-sm italic uppercase text-on-surface" data-design-text-token="headline-sm">Performance</h2>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant text-primary font-mono uppercase whitespace-nowrap">
+                  <span class="text-label-sm" data-design-text-token="label-sm">Popular</span>
+                </span>
+              </div>
+              <p class="font-mono text-headline-md text-primary tabular-nums" data-design-text-token="headline-md"><span id="price-perf">$79</span> <span class="text-body-sm text-on-surface-variant">/ mo</span></p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Full program tracks, recovery suite, and coach feedback.</p>
+            </header>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">check</span><span>24/7 facility &amp; turf access</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">check</span><span>All 4 periodized training tracks</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">check</span><span>Sauna &amp; cold plunge recovery zone</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">check</span><span>Bi-weekly lifting form audits</span></li>
+            </ul>
+          </div>
+          <footer>
+            <a href="login.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change px-gutter-lg py-gutter-md rounded font-label uppercase">
+              <span data-design-text-token="label-lg">Select Performance</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Elite -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-sm italic uppercase text-on-surface" data-design-text-token="headline-sm">Elite</h2>
+              <p class="font-mono text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md"><span id="price-elite">$129</span> <span class="text-body-sm text-on-surface-variant">/ mo</span></p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dedicated 1-on-1 coaching and biometric lab diagnostics.</p>
+            </header>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">check</span><span>Everything in Performance</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">check</span><span>Dedicated 1-on-1 performance coach</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">check</span><span>Quarterly VO2 max &amp; DEXA scans</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary" aria-hidden="true">check</span><span>15% off all Aether Apparel</span></li>
+            </ul>
+          </div>
+          <footer>
+            <a href="login.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change px-gutter-lg py-gutter-md rounded font-label uppercase">
+              <span data-design-text-token="label-lg">Select Elite</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Comparison Matrix -->
+      <section class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="p-gutter-lg border-b border-outline-variant">
+          <h2 class="font-headline text-headline-sm italic uppercase text-on-surface" data-design-text-token="headline-sm">Tier Breakdown</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th class="p-gutter-md font-label text-label-md uppercase text-on-surface-variant">Capability</th>
+                <th class="p-gutter-md font-label text-label-md uppercase text-on-surface">Starter</th>
+                <th class="p-gutter-md font-label text-label-md uppercase text-primary">Performance</th>
+                <th class="p-gutter-md font-label text-label-md uppercase text-secondary">Elite</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant font-body text-body-md">
+              <tr>
+                <td class="p-gutter-md text-on-surface">Facility Hours</td>
+                <td class="p-gutter-md text-on-surface-variant">Off-peak</td>
+                <td class="p-gutter-md text-on-surface">24/7 Access</td>
+                <td class="p-gutter-md text-on-surface">24/7 + Private Bay</td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md text-on-surface">Training Programs</td>
+                <td class="p-gutter-md text-on-surface-variant">Warm-ups only</td>
+                <td class="p-gutter-md text-on-surface">All 4 Tracks</td>
+                <td class="p-gutter-md text-on-surface">Custom Programming</td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md text-on-surface">Recovery Zone</td>
+                <td class="p-gutter-md text-outline">—</td>
+                <td class="p-gutter-md text-on-surface">Unlimited</td>
+                <td class="p-gutter-md text-on-surface">Unlimited + Normatec</td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md text-on-surface">Lab Diagnostics</td>
+                <td class="p-gutter-md text-outline">—</td>
+                <td class="p-gutter-md text-on-surface-variant">Movement screen</td>
+                <td class="p-gutter-md text-on-surface">VO2 &amp; DEXA Quarterly</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-mono text-label-sm uppercase text-outline" data-design-text-token="label-sm">Aether Athletics Performance Lab</span>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="programs.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Programs</a>
+          <a href="membership.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Membership</a>
+          <a href="apparel.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Apparel</a>
+          <a href="about.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">About</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const monthlyBtn = document.getElementById('bill-monthly');
+      const annualBtn = document.getElementById('bill-annual');
+      const pricePerf = document.getElementById('price-perf');
+      const priceElite = document.getElementById('price-elite');
+
+      monthlyBtn.addEventListener('click', function () {
+        monthlyBtn.className = 'bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-md uppercase transition-colors duration-state-change ease-state-change';
+        annualBtn.className = 'bg-transparent text-on-surface-variant hover:text-on-surface px-gutter-md py-gutter-sm rounded font-label text-label-md uppercase transition-colors duration-state-change ease-state-change';
+        pricePerf.textContent = '$79';
+        priceElite.textContent = '$129';
+      });
+
+      annualBtn.addEventListener('click', function () {
+        annualBtn.className = 'bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-md uppercase transition-colors duration-state-change ease-state-change';
+        monthlyBtn.className = 'bg-transparent text-on-surface-variant hover:text-on-surface px-gutter-md py-gutter-sm rounded font-label text-label-md uppercase transition-colors duration-state-change ease-state-change';
+        pricePerf.textContent = '$63';
+        priceElite.textContent = '$103';
+      });
+    })();
+  </script>
+
+
+</body></html>
